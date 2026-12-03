@@ -21,7 +21,7 @@
   nav.rooms button:hover, nav.rooms button.active { background:var(--orange); border-color:var(--orange); }
   .hint { padding:8px 16px; font-size:12.5px; opacity:.75; background:#000; flex:0 0 auto; }
   /* Floor-plan minimap, top-right over the panorama */
-  #minimap { position:absolute; top:10px; right:10px; z-index:10; width:208px;
+  #minimap { position:absolute; top:10px; right:10px; z-index:10; width:216px;
     background:rgba(8,8,8,.85); border:1px solid #4a4a4a; border-top:3px solid var(--orange);
     border-radius:10px; padding:6px 8px 8px; backdrop-filter: blur(3px); }
   #minimap .mm-head { display:flex; align-items:center; justify-content:space-between; margin-bottom:4px; }
@@ -29,17 +29,29 @@
   #minimap .mm-toggle { background:none; border:1px solid #555; color:#fff; border-radius:6px;
     font-size:11px; line-height:1; padding:3px 7px; cursor:pointer; }
   #minimap svg { display:block; width:100%; height:auto; }
-  #minimap .room { fill:#2b2b2b; stroke:#5a5a5a; stroke-width:.7; cursor:pointer; }
-  #minimap .room:hover { fill:#4a2c17; }
-  #minimap text { fill:#e8e8e8; font-size:8px; font-weight:600; letter-spacing:.04em; text-anchor:middle; pointer-events:none; }
+  #minimap .room { stroke:#38332b; stroke-width:1.3; cursor:pointer; }
+  #minimap g:hover .room { stroke:var(--orange); stroke-width:2.2; }
+  #minimap text { fill:#4c4636; font-size:7.5px; font-weight:600; letter-spacing:.07em; text-anchor:middle; pointer-events:none; }
+  #minimap .fx { stroke:#9a917c; stroke-width:.8; fill:rgba(60,50,30,.06); pointer-events:none; }
+  #minimap .swing { stroke:#a39a83; stroke-width:.7; fill:none; pointer-events:none; }
   #minimap.collapsed { width:auto; }
   #minimap.collapsed svg { display:none; }
-  @media (max-width:560px){ #minimap { width:150px; } #minimap text { font-size:8.5px; } }
-  /* Pannellum hotspot dots styled as clickable bubbles */
-  .pnlm-hotspot-base.bubble { width:34px; height:34px; margin-left:-17px; margin-top:-17px; border-radius:50%;
-    background:rgba(242,101,34,.9); border:2px solid #fff; box-shadow:0 2px 10px rgba(0,0,0,.5); cursor:pointer; }
-  .pnlm-hotspot-base.bubble:after { content:"›"; color:#fff; font-size:26px; line-height:30px; display:block; text-align:center; }
-  .pnlm-hotspot-base.bubble.back:after { content:"‹"; }
+  @media (max-width:560px){ #minimap { width:158px; } }
+  /* Path hotspots: labeled pills that float over the floor in the direction
+     of travel, so the walk reads as a guided path instead of floating dots. */
+  .pnlm-hotspot-base.pathdot { width:2px; height:2px; margin-left:-1px; margin-top:-1px; background:none; border:none; cursor:pointer; }
+  .path-pill { position:absolute; left:0; top:0; transform:translate(-50%,-135%);
+    display:flex; align-items:center; gap:5px; white-space:nowrap; cursor:pointer;
+    background:rgba(242,101,34,.95); color:#fff; border:2px solid #fff; border-radius:999px;
+    font:600 12.5px system-ui, -apple-system, "Segoe UI", Arial, sans-serif; padding:6px 11px;
+    box-shadow:0 3px 12px rgba(0,0,0,.45); animation:pillpulse 2.2s ease-in-out infinite; }
+  .path-pill:after { content:""; position:absolute; left:50%; bottom:-7px; transform:translateX(-50%);
+    border-left:6px solid transparent; border-right:6px solid transparent; border-top:7px solid #fff; }
+  .path-pill.back { background:rgba(35,35,35,.88); animation:none; }
+  @keyframes pillpulse { 0%,100% { box-shadow:0 3px 12px rgba(0,0,0,.45); } 50% { box-shadow:0 3px 20px rgba(242,101,34,.85); } }
+  #walkBtn { background:var(--orange); color:#fff; border:1px solid var(--orange); border-radius:999px;
+    padding:6px 14px; font-size:13px; font-weight:700; cursor:pointer; flex:0 0 auto; white-space:nowrap; }
+  #walkBtn.on { background:#fff; color:var(--orange); }
 </style>
 </head>
 <body>
@@ -56,20 +68,40 @@
       <div class="mm-title">FLOOR PLAN</div>
       <button class="mm-toggle" id="mmToggle" aria-label="Hide or show the floor plan">–</button>
     </div>
-    <svg viewBox="0 0 220 150" role="img" aria-label="Schematic floor plan of the unit">
-      <g data-jump="s06"><rect class="room" x="6"   y="6"   width="62" height="40" rx="2"/><text x="37"  y="29">BED 1</text></g>
-      <g data-jump="s09"><rect class="room" x="74"  y="6"   width="56" height="38" rx="2"/><text x="102" y="28">LAUNDRY</text></g>
-      <g data-jump="s14"><rect class="room" x="136" y="6"   width="78" height="38" rx="2"/><text x="175" y="28">BALCONY</text></g>
-      <g data-jump="s07"><rect class="room" x="6"   y="50"  width="34" height="32" rx="2"/><text x="23"  y="69">BATH 1</text></g>
-      <g data-jump="s08"><rect class="room" x="44"  y="50"  width="24" height="32" rx="2"/><text x="56"  y="69">HALL</text></g>
-      <g data-jump="s10"><rect class="room" x="74"  y="48"  width="56" height="56" rx="2"/><text x="102" y="79">DINING</text></g>
-      <g data-jump="s15"><rect class="room" x="136" y="48"  width="78" height="46" rx="2"/><text x="175" y="74">KITCHEN</text></g>
-      <g data-jump="s04"><rect class="room" x="6"   y="86"  width="62" height="58" rx="2"/><text x="37"  y="118">LIVING</text></g>
-      <g data-jump="s01"><rect class="room" x="74"  y="108" width="34" height="36" rx="2"/><text x="91"  y="129">ENTRY</text></g>
-      <g data-jump="s12"><rect class="room" x="112" y="106" width="30" height="26" rx="2"/><text x="127" y="122">BATH 2</text></g>
-      <g data-jump="s13"><rect class="room" x="112" y="134" width="30" height="12" rx="2"/><text x="127" y="143" style="font-size:6.5px">WC</text></g>
-      <g data-jump="s11"><rect class="room" x="146" y="98"  width="68" height="46" rx="2"/><text x="180" y="124">BED 2</text></g>
-      <g id="mapdot" transform="translate(91,126)">
+    <svg viewBox="0 0 250 176" role="img" aria-label="Floor plan of the unit">
+      <!-- decks -->
+      <g data-jump="s10"><rect class="room" x="150" y="2" width="74" height="10" fill="#e7dfca"/><text x="187" y="9.5" style="font-size:6px">BALCONY</text></g>
+      <g data-jump="s04"><rect class="room" x="8" y="100" width="14" height="56" fill="#e7dfca"/><text transform="rotate(-90 15 128)" x="15" y="128" style="font-size:6px">BALCONY</text></g>
+      <!-- unit outline -->
+      <rect x="26" y="14" width="198" height="148" fill="#f5efe2" stroke="#38332b" stroke-width="3"/>
+      <!-- rooms -->
+      <g data-jump="s05"><rect class="room" x="30" y="18" width="62" height="42" fill="#ece4cf"/><text x="61" y="42">BED 1</text></g>
+      <g data-jump="s08"><rect class="room" x="96" y="18" width="46" height="32" fill="#e6e0cd"/><text x="119" y="31" style="font-size:6.5px">LAUNDRY</text></g>
+      <g data-jump="s11"><rect class="room" x="146" y="18" width="74" height="78" fill="#f0e7d2"/><text x="183" y="90">KITCHEN</text></g>
+      <g data-jump="s06"><rect class="room" x="30" y="64" width="36" height="32" fill="#dde4e4"/><text x="48" y="76" style="font-size:6.5px">BATH 1</text></g>
+      <g data-jump="s07"><rect class="room" x="70" y="64" width="22" height="32" fill="#f5efe2"/><text x="81" y="76" style="font-size:6px">HALL</text></g>
+      <g data-jump="s09"><rect class="room" x="96" y="54" width="46" height="50" fill="#f5efe2"/><text x="119" y="100">DINING</text></g>
+      <g data-jump="s03"><rect class="room" x="30" y="100" width="62" height="58" fill="#f0e9da"/><text x="61" y="133">LIVING</text></g>
+      <g data-jump="s01"><rect class="room" x="96" y="108" width="32" height="50" fill="#f5efe2"/><text x="112" y="140">ENTRY</text></g>
+      <g data-jump="s13"><rect class="room" x="132" y="108" width="32" height="28" fill="#dde4e4"/><text x="148" y="120" style="font-size:6.5px">BATH 2</text></g>
+      <g data-jump="s14"><rect class="room" x="132" y="138" width="32" height="20" fill="#dde4e4"/><text x="153" y="151" style="font-size:6.5px">WC</text></g>
+      <g data-jump="s12"><rect class="room" x="168" y="100" width="52" height="58" fill="#ece4cf"/><text x="194" y="133">BED 2</text></g>
+      <!-- fixtures -->
+      <rect class="fx" x="100" y="37" width="12" height="10"/>
+      <rect class="fx" x="115" y="37" width="12" height="10"/>
+      <rect class="fx" x="150" y="22" width="66" height="9"/>
+      <rect class="fx" x="161" y="46" width="36" height="13"/>
+      <rect class="fx" x="33" y="84" width="30" height="9" rx="4"/>
+      <ellipse class="fx" cx="81" cy="89" rx="4" ry="5"/>
+      <rect class="fx" x="135" y="125" width="26" height="8"/>
+      <path class="fx" d="M135,125 L161,133 M161,125 L135,133"/>
+      <ellipse class="fx" cx="140" cy="148" rx="3.5" ry="4.5"/>
+      <!-- door swings -->
+      <path class="swing" d="M100,158 L100,147 A11,11 0 0 1 111,158"/>
+      <path class="swing" d="M84,60 L84,52 A8,8 0 0 0 76,60"/>
+      <path class="swing" d="M172,100 L172,108 A8,8 0 0 0 180,100"/>
+      <!-- you-are-here dot -->
+      <g id="mapdot" transform="translate(112,126)">
         <circle r="5" fill="#f26522" opacity="0.35">
           <animate attributeName="r" values="5;11" dur="1.6s" repeatCount="indefinite"/>
           <animate attributeName="opacity" values="0.35;0" dur="1.6s" repeatCount="indefinite"/>
@@ -80,70 +112,78 @@
   </div>
 </div>
 
-<nav class="rooms" id="roomMenu" aria-label="Jump to a stop"></nav>
-<div class="hint">Drag to look around. Click an orange bubble to step to the next stop, or use the menu below. The floor plan shows where you are — tap a room to jump there.</div>
+<nav class="rooms" id="roomMenu" aria-label="Jump to a stop"><button id="walkBtn" type="button">▶ Guided walk</button></nav>
+<div class="hint">Follow the orange labels on the floor to walk the unit, or press Guided walk and it will take you through every room. Drag anytime to look around.</div>
 
 <script src="pannellum.js"></script>
 <script>
 /*
   M30 Flats bubble tour — Pannellum, self-hosted.
-  v3 (2026-12-03): floor-plan minimap (schematic, drawn from the walked
-  route) in the top-right corner with a live "you are here" dot; rooms
-  are clickable. Hotspot yaws are still first-pass estimates from each
-  panorama's content — fine-tune after Zach's click-through review.
-  Yaw key: 0 = center of the equirect image, yaw = 180 - (x_fraction * 360).
+  v4 (2026-12-03): Zach's redesigned export ("Room 2", 14 stops, staged
+  interiors) replaces the first Room 1 export. Sequential walk:
+  Entry > Open Plan > Living > Living Balcony > Bed 1 > Bath 1 > WC >
+  Kitchen & Laundry > Dining > Balcony > Kitchen > Bed 2 > Bath 2 > WC 2.
+  Minimap redrawn as an architectural-style plan (walls, fixtures, door
+  swings) on the same walked layout. Hotspot yaws are first-pass
+  estimates from each panorama's content — fine-tune after Zach's
+  click-through. Yaw key: 0 = center of the equirect image,
+  yaw = 180 - (x_fraction * 360).
 */
-var ORDER = ["s01","s02","s03","s04","s05","s06","s07","s08","s09","s10","s11","s12","s13","s14","s15"];
+var ORDER = ["s01","s02","s03","s04","s05","s06","s07","s08","s09","s10","s11","s12","s13","s14"];
 var SCENES = {
-  "s01": { title:"1 · Entry",            file:"panoramas/stop-01.jpg", yaw:-18,
-           hotSpots:[ {pitch:-4, yaw:-18,  sceneId:"s02", text:"Open Plan"} ] },
-  "s02": { title:"2 · Open Plan",        file:"panoramas/stop-02.jpg", yaw:10,
-           hotSpots:[ {pitch:-4, yaw:-173, sceneId:"s01", text:"Entry", back:true},
-                      {pitch:-4, yaw:29,   sceneId:"s03", text:"Living Area"} ] },
-  "s03": { title:"3 · Living Area",      file:"panoramas/stop-03.jpg", yaw:0,
-           hotSpots:[ {pitch:-4, yaw:155,  sceneId:"s02", text:"Open Plan", back:true},
-                      {pitch:-4, yaw:0,    sceneId:"s04", text:"Living Room"} ] },
-  "s04": { title:"4 · Living Room",      file:"panoramas/stop-04.jpg", yaw:-5,
-           hotSpots:[ {pitch:-4, yaw:-169, sceneId:"s03", text:"Living Area", back:true},
-                      {pitch:-4, yaw:-15,  sceneId:"s05", text:"Toward Bedroom 1"} ] },
-  "s05": { title:"5 · Toward Bedroom 1", file:"panoramas/stop-05.jpg", yaw:0,
-           hotSpots:[ {pitch:-4, yaw:65,   sceneId:"s04", text:"Living Room", back:true},
-                      {pitch:-4, yaw:0,    sceneId:"s06", text:"Bedroom 1"} ] },
-  "s06": { title:"6 · Bedroom 1",        file:"panoramas/stop-06.jpg", yaw:30,
-           hotSpots:[ {pitch:-4, yaw:-169, sceneId:"s05", text:"Toward Bedroom 1", back:true},
-                      {pitch:-4, yaw:72,   sceneId:"s07", text:"Bathroom 1"} ] },
-  "s07": { title:"7 · Bathroom 1",       file:"panoramas/stop-07.jpg", yaw:10,
-           hotSpots:[ {pitch:-4, yaw:-155, sceneId:"s06", text:"Bedroom 1", back:true},
-                      {pitch:-4, yaw:11,   sceneId:"s08", text:"Bath Hall"} ] },
-  "s08": { title:"8 · Bath Hall",        file:"panoramas/stop-08.jpg", yaw:29,
-           hotSpots:[ {pitch:-4, yaw:-158, sceneId:"s07", text:"Bathroom 1", back:true},
-                      {pitch:-4, yaw:29,   sceneId:"s09", text:"Kitchen & Laundry"} ] },
-  "s09": { title:"9 · Kitchen & Laundry", file:"panoramas/stop-09.jpg", yaw:10,
-           hotSpots:[ {pitch:-4, yaw:-169, sceneId:"s08", text:"Bath Hall", back:true},
-                      {pitch:-4, yaw:11,   sceneId:"s10", text:"Dining"} ] },
-  "s10": { title:"10 · Dining",          file:"panoramas/stop-10.jpg", yaw:-20,
-           hotSpots:[ {pitch:-4, yaw:-155, sceneId:"s09", text:"Kitchen & Laundry", back:true},
-                      {pitch:-4, yaw:-43,  sceneId:"s11", text:"Bedroom 2"} ] },
-  "s11": { title:"11 · Bedroom 2",       file:"panoramas/stop-11.jpg", yaw:-30,
-           hotSpots:[ {pitch:-4, yaw:-158, sceneId:"s10", text:"Dining", back:true},
-                      {pitch:-4, yaw:-50,  sceneId:"s12", text:"Bathroom 2"} ] },
-  "s12": { title:"12 · Bathroom 2",      file:"panoramas/stop-12.jpg", yaw:-10,
-           hotSpots:[ {pitch:-4, yaw:-158, sceneId:"s11", text:"Bedroom 2", back:true},
-                      {pitch:-4, yaw:-11,  sceneId:"s13", text:"Water Closet"} ] },
-  "s13": { title:"13 · Water Closet",    file:"panoramas/stop-13.jpg", yaw:0,
-           hotSpots:[ {pitch:-4, yaw:-11,  sceneId:"s12", text:"Bathroom 2", back:true},
-                      {pitch:-4, yaw:11,   sceneId:"s14", text:"Kitchen & Balcony"} ] },
-  "s14": { title:"14 · Kitchen & Balcony", file:"panoramas/stop-14.jpg", yaw:-60,
-           hotSpots:[ {pitch:-4, yaw:164,  sceneId:"s13", text:"Water Closet", back:true},
-                      {pitch:-4, yaw:22,   sceneId:"s15", text:"Kitchen"} ] },
-  "s15": { title:"15 · Kitchen",         file:"panoramas/stop-15.jpg", yaw:11,
-           hotSpots:[ {pitch:-4, yaw:169,  sceneId:"s14", text:"Kitchen & Balcony", back:true} ] }
+  "s01": { title:"1 · Entry",            file:"panoramas/stop-01.jpg", yaw:20,
+           hotSpots:[ {pitch:-4, yaw:22,   sceneId:"s02", text:"Open Plan"} ] },
+  "s02": { title:"2 · Open Plan",        file:"panoramas/stop-02.jpg", yaw:30,
+           hotSpots:[ {pitch:-4, yaw:-176, sceneId:"s01", text:"Entry", back:true},
+                      {pitch:-4, yaw:36,   sceneId:"s03", text:"Living Room"} ] },
+  "s03": { title:"3 · Living Room",      file:"panoramas/stop-03.jpg", yaw:-20,
+           hotSpots:[ {pitch:-4, yaw:0,    sceneId:"s02", text:"Open Plan", back:true},
+                      {pitch:-4, yaw:169,  sceneId:"s04", text:"Living Balcony"} ] },
+  "s04": { title:"4 · Living Balcony",   file:"panoramas/stop-04.jpg", yaw:72,
+           hotSpots:[ {pitch:-4, yaw:25,   sceneId:"s03", text:"Living Room", back:true},
+                      {pitch:-4, yaw:-14,  sceneId:"s05", text:"Bedroom 1"} ] },
+  "s05": { title:"5 · Bedroom 1",        file:"panoramas/stop-05.jpg", yaw:-18,
+           hotSpots:[ {pitch:-4, yaw:167,  sceneId:"s04", text:"Living Balcony", back:true},
+                      {pitch:-4, yaw:72,   sceneId:"s06", text:"Bathroom 1"} ] },
+  "s06": { title:"6 · Bathroom 1",       file:"panoramas/stop-06.jpg", yaw:30,
+           hotSpots:[ {pitch:-4, yaw:-166, sceneId:"s05", text:"Bedroom 1", back:true},
+                      {pitch:-4, yaw:22,   sceneId:"s07", text:"Water Closet"} ] },
+  "s07": { title:"7 · Water Closet",     file:"panoramas/stop-07.jpg", yaw:25,
+           hotSpots:[ {pitch:-4, yaw:169,  sceneId:"s06", text:"Bathroom 1", back:true},
+                      {pitch:-4, yaw:29,   sceneId:"s08", text:"Kitchen & Laundry"} ] },
+  "s08": { title:"8 · Kitchen & Laundry", file:"panoramas/stop-08.jpg", yaw:45,
+           hotSpots:[ {pitch:-4, yaw:-162, sceneId:"s07", text:"Water Closet", back:true},
+                      {pitch:-4, yaw:29,   sceneId:"s09", text:"Dining"} ] },
+  "s09": { title:"9 · Dining",           file:"panoramas/stop-09.jpg", yaw:10,
+           hotSpots:[ {pitch:-4, yaw:115,  sceneId:"s08", text:"Kitchen & Laundry", back:true},
+                      {pitch:-4, yaw:11,   sceneId:"s10", text:"Balcony"} ] },
+  "s10": { title:"10 · Balcony",         file:"panoramas/stop-10.jpg", yaw:120,
+           hotSpots:[ {pitch:-4, yaw:22,   sceneId:"s09", text:"Dining", back:true},
+                      {pitch:-4, yaw:-5,   sceneId:"s11", text:"Kitchen"} ] },
+  "s11": { title:"11 · Kitchen",        file:"panoramas/stop-11.jpg", yaw:-65,
+           hotSpots:[ {pitch:-4, yaw:169,  sceneId:"s10", text:"Balcony", back:true},
+                      {pitch:-4, yaw:5,    sceneId:"s12", text:"Bedroom 2"} ] },
+  "s12": { title:"12 · Bedroom 2",      file:"panoramas/stop-12.jpg", yaw:-79,
+           hotSpots:[ {pitch:-4, yaw:54,   sceneId:"s11", text:"Kitchen", back:true},
+                      {pitch:-4, yaw:124,  sceneId:"s13", text:"Bathroom 2"} ] },
+  "s13": { title:"13 · Bathroom 2",     file:"panoramas/stop-13.jpg", yaw:10,
+           hotSpots:[ {pitch:-4, yaw:-169, sceneId:"s12", text:"Bedroom 2", back:true},
+                      {pitch:-4, yaw:22,   sceneId:"s14", text:"Water Closet"} ] },
+  "s14": { title:"14 · Water Closet",   file:"panoramas/stop-14.jpg", yaw:20,
+           hotSpots:[ {pitch:-4, yaw:29,   sceneId:"s13", text:"Bathroom 2", back:true} ] }
 };
 
 /* Minimap dot position per stop (SVG viewBox coordinates). */
-var POS = { s01:[91,126], s02:[92,64], s03:[37,102], s04:[37,130], s05:[56,57],
-            s06:[37,26], s07:[23,66], s08:[56,76], s09:[124,25], s10:[112,88],
-            s11:[180,121], s12:[127,119], s13:[127,140], s14:[175,25], s15:[175,71] };
+var POS = { s01:[112,126], s02:[105,92], s03:[61,124], s04:[15,128], s05:[61,39],
+            s06:[48,81], s07:[81,89], s08:[126,41], s09:[125,72], s10:[187,7],
+            s11:[183,52], s12:[194,124], s13:[148,129], s14:[140,148] };
+
+function makePill(div, args){
+  var pill = document.createElement("span");
+  pill.className = "path-pill" + (args.back ? " back" : "");
+  pill.textContent = (args.back ? "‹ " : "") + args.label + (args.back ? "" : " ›");
+  div.appendChild(pill);
+}
 
 var scenesConfig = {};
 ORDER.forEach(function(id){
@@ -151,8 +191,10 @@ ORDER.forEach(function(id){
   scenesConfig[id] = { title: s.title, type:"equirectangular", panorama: s.file,
     yaw: s.yaw, pitch: 0, hfov: 100,
     hotSpots: s.hotSpots.map(function(h){
-      return { pitch:h.pitch, yaw:h.yaw, type:"scene", cssClass:"bubble" + (h.back ? " back" : ""),
-               sceneId:h.sceneId, text:h.text };
+      return { pitch:-20, yaw:h.yaw, type:"scene", cssClass:"pathdot",
+               sceneId:h.sceneId, text:h.text,
+               createTooltipFunc: makePill,
+               createTooltipArgs: { label: h.text, back: !!h.back } };
     }) };
 });
 
@@ -165,21 +207,52 @@ var viewer = pannellum.viewer("panorama", {
 var menu = document.getElementById("roomMenu");
 ORDER.forEach(function(id){
   var b = document.createElement("button");
+  b.type = "button";
+  b.setAttribute("data-scene", id);
   b.textContent = SCENES[id].title;
-  b.addEventListener("click", function(){ viewer.loadScene(id); });
+  b.addEventListener("click", function(){ stopWalk(); viewer.loadScene(id); });
   menu.appendChild(b);
 });
 
 var mapdot = document.getElementById("mapdot");
-viewer.on("scenechange", function(id){
-  Array.prototype.forEach.call(menu.children, function(btn, i){
-    btn.classList.toggle("active", ORDER[i] === id);
-  });
+var currentScene = "s01";
+function syncDot(id){
   if (POS[id]) mapdot.setAttribute("transform", "translate(" + POS[id][0] + "," + POS[id][1] + ")");
-});
+}
+function syncUI(id){
+  currentScene = id;
+  Array.prototype.forEach.call(menu.querySelectorAll("button[data-scene]"), function(btn){
+    btn.classList.toggle("active", btn.getAttribute("data-scene") === id);
+  });
+  syncDot(id);
+}
+viewer.on("load", function(){ syncUI(viewer.getScene()); });
+viewer.on("scenechange", function(id){ syncUI(id); });
+
+/* Guided walk: step through every stop in order until the end or any tap. */
+var walkTimer = null, walkBtn = document.getElementById("walkBtn");
+function stopWalk(){
+  if (walkTimer) { clearInterval(walkTimer); walkTimer = null; }
+  walkBtn.classList.remove("on");
+  walkBtn.textContent = "▶ Guided walk";
+}
+function startWalk(){
+  stopWalk();
+  var i = ORDER.indexOf(currentScene);
+  if (i >= ORDER.length - 1) i = -1;
+  walkBtn.classList.add("on");
+  walkBtn.textContent = "■ Stop the walk";
+  walkTimer = setInterval(function(){
+    i++;
+    if (i >= ORDER.length) { stopWalk(); return; }
+    viewer.loadScene(ORDER[i]);
+  }, 6500);
+}
+walkBtn.addEventListener("click", function(){ walkTimer ? stopWalk() : startWalk(); });
+document.getElementById("panorama").addEventListener("pointerdown", stopWalk);
 
 Array.prototype.forEach.call(document.querySelectorAll("#minimap [data-jump]"), function(g){
-  g.addEventListener("click", function(){ viewer.loadScene(g.getAttribute("data-jump")); });
+  g.addEventListener("click", function(){ stopWalk(); viewer.loadScene(g.getAttribute("data-jump")); });
 });
 var mm = document.getElementById("minimap"), mmToggle = document.getElementById("mmToggle");
 mmToggle.addEventListener("click", function(){
