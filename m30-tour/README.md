@@ -67,3 +67,9 @@ no Kuula/3DVista subscription, no third-party branding.
 Hotspots are now labeled pills floating low over the floor (room name + caret),
 plus a Guided walk button that auto-steps through all 14 stops. Photos replaced
 on GitHub (commit 1e6ec5f), stop-15 deleted (2e3b4d0), page pushed (0dfd994).
+
+## 2026-12-03 (v6) — FINAL render panoramas
+All 14 stops replaced with Zach's Pano_Final_Render export (stop-13 = the
+redone bathroom). GitHub commit a3478cd. Hostinger deploy lagged badly —
+13 of 14 live images still served the previous set ~10 min after the commit;
+this note is a deploy nudge.
