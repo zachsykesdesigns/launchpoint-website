@@ -73,3 +73,9 @@ All 14 stops replaced with Zach's Pano_Final_Render export (stop-13 = the
 redone bathroom). GitHub commit a3478cd. Hostinger deploy lagged badly —
 13 of 14 live images still served the previous set ~10 min after the commit;
 this note is a deploy nudge.
+
+## v9 — Final Render set + next-only arrows (Dec 3, ~17:24 EST)
+- Zach supplied Final_Render.zip (17:07): View 1 is a NEW Entry render (same camera, re-staged); Views 2–14 match the previous finals. All 14 stops replaced with this set — the only photos the tour uses.
+- Grain fix: Hostinger's CDN (hcdn) downscales .jpg panos to 1600×800. Serving the identical bytes as .dat files bypasses the optimizer — live stop-01.dat verified byte-identical to the render (509,707 B, 4096×2048). Pannellum renders .dat fine (image sniffing; verified locally + live).
+- Repo folder now holds EXACTLY 14 files (stop-01.dat … stop-14.dat); the .jpg duplicates and .gitkeep were deleted at Zach's direction ("There should only be 14"). Local .jpg masters remain in this workspace folder.
+- In-view navigation is now a single orange arrow per room, next stop only (1→2→…→14→1). Labeled pills and back arrows removed per Zach. Bottom Next bar, room menu, Guided walk, and clickable minimap unchanged.
