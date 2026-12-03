@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>M30 — The Flats | Virtual Walkthrough</title>
+<link rel="stylesheet" href="pannellum.css">
+<style>
+  :root { --orange:#f26522; --ink:#111; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", Arial, sans-serif; background:#111; color:#fff;
+         display:flex; flex-direction:column; height:100vh; height:100dvh; overflow:hidden; }
+  header { display:flex; align-items:center; justify-content:space-between; padding:10px 16px; background:#000; border-bottom:3px solid var(--orange); flex:0 0 auto; }
+  header .brand { font-weight:800; letter-spacing:.04em; font-size:18px; }
+  header .brand span { color:var(--orange); }
+  header .unit { font-size:13px; opacity:.85; }
+  .stage { position:relative; flex:1 1 auto; min-height:0; }
+  #panorama { width:100%; height:100%; }
+  nav.rooms { display:flex; flex-wrap:nowrap; gap:6px; padding:10px 12px; background:#1a1a1a; overflow-x:auto; -webkit-overflow-scrolling:touch; flex:0 0 auto; }
+  nav.rooms button { background:#2a2a2a; color:#fff; border:1px solid #444; border-radius:999px; padding:6px 12px; font-size:13px; cursor:pointer; flex:0 0 auto; white-space:nowrap; }
+  nav.rooms button:hover, nav.rooms button.active { background:var(--orange); border-color:var(--orange); }
+  .hint { padding:8px 16px; font-size:12.5px; opacity:.75; background:#000; flex:0 0 auto; }
+  /* Floor-plan minimap, top-right over the panorama */
+  #minimap { position:absolute; top:10px; right:10px; z-index:10; width:208px;
+    background:rgba(8,8,8,.85); border:1px solid #4a4a4a; border-top:3px solid var(--orange);
+    border-radius:10px; padding:6px 8px 8px; backdrop-filter: blur(3px); }
+  #minimap .mm-head { display:flex; align-items:center; justify-content:space-between; margin-bottom:4px; }
+  #minimap .mm-title { font-size:10.5px; font-weight:700; letter-spacing:.12em; opacity:.9; }
+  #minimap .mm-toggle { background:none; border:1px solid #555; color:#fff; border-radius:6px;
+    font-size:11px; line-height:1; padding:3px 7px; cursor:pointer; }
+  #minimap svg { display:block; width:100%; height:auto; }
+  #minimap .room { fill:#2b2b2b; stroke:#5a5a5a; stroke-width:.7; cursor:pointer; }
+  #minimap .room:hover { fill:#4a2c17; }
+  #minimap text { fill:#e8e8e8; font-size:8px; font-weight:600; letter-spacing:.04em; text-anchor:middle; pointer-events:none; }
+  #minimap.collapsed { width:auto; }
+  #minimap.collapsed svg { display:none; }
+  @media (max-width:560px){ #minimap { width:150px; } #minimap text { font-size:8.5px; } }
+  /* Pannellum hotspot dots styled as clickable bubbles */
+  .pnlm-hotspot-base.bubble { width:34px; height:34px; margin-left:-17px; margin-top:-17px; border-radius:50%;
+    background:rgba(242,101,34,.9); border:2px solid #fff; box-shadow:0 2px 10px rgba(0,0,0,.5); cursor:pointer; }
+  .pnlm-hotspot-base.bubble:after { content:"›"; color:#fff; font-size:26px; line-height:30px; display:block; text-align:center; }
+  .pnlm-hotspot-base.bubble.back:after { content:"‹"; }
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">M30 <span>COLLECTIVE</span></div>
+  <div class="unit">The Flats — Virtual Walkthrough</div>
+</header>
+
+<div class="stage">
+  <div id="panorama" role="application" aria-label="360 degree virtual tour of The Flats at M30"></div>
+
+  <div id="minimap" aria-label="Floor plan map">
+    <div class="mm-head">
+      <div class="mm-title">FLOOR PLAN</div>
+      <button class="mm-toggle" id="mmToggle" aria-label="Hide or show the floor plan">–</button>
+    </div>
+    <svg viewBox="0 0 220 150" role="img" aria-label="Schematic floor plan of the unit">
+      <g data-jump="s06"><rect class="room" x="6"   y="6"   width="62" height="40" rx="2"/><text x="37"  y="29">BED 1</text></g>
+      <g data-jump="s09"><rect class="room" x="74"  y="6"   width="56" height="38" rx="2"/><text x="102" y="28">LAUNDRY</text></g>
+      <g data-jump="s14"><rect class="room" x="136" y="6"   width="78" height="38" rx="2"/><text x="175" y="28">BALCONY</text></g>
+      <g data-jump="s07"><rect class="room" x="6"   y="50"  width="34" height="32" rx="2"/><text x="23"  y="69">BATH 1</text></g>
+      <g data-jump="s08"><rect class="room" x="44"  y="50"  width="24" height="32" rx="2"/><text x="56"  y="69">HALL</text></g>
+      <g data-jump="s10"><rect class="room" x="74"  y="48"  width="56" height="56" rx="2"/><text x="102" y="79">DINING</text></g>
+      <g data-jump="s15"><rect class="room" x="136" y="48"  width="78" height="46" rx="2"/><text x="175" y="74">KITCHEN</text></g>
+      <g data-jump="s04"><rect class="room" x="6"   y="86"  width="62" height="58" rx="2"/><text x="37"  y="118">LIVING</text></g>
+      <g data-jump="s01"><rect class="room" x="74"  y="108" width="34" height="36" rx="2"/><text x="91"  y="129">ENTRY</text></g>
+      <g data-jump="s12"><rect class="room" x="112" y="106" width="30" height="26" rx="2"/><text x="127" y="122">BATH 2</text></g>
+      <g data-jump="s13"><rect class="room" x="112" y="134" width="30" height="12" rx="2"/><text x="127" y="143" style="font-size:6.5px">WC</text></g>
+      <g data-jump="s11"><rect class="room" x="146" y="98"  width="68" height="46" rx="2"/><text x="180" y="124">BED 2</text></g>
+      <g id="mapdot" transform="translate(91,126)">
+        <circle r="5" fill="#f26522" opacity="0.35">
+          <animate attributeName="r" values="5;11" dur="1.6s" repeatCount="indefinite"/>
+          <animate attributeName="opacity" values="0.35;0" dur="1.6s" repeatCount="indefinite"/>
+        </circle>
+        <circle r="4.5" fill="#f26522" stroke="#fff" stroke-width="1.6"/>
+      </g>
+    </svg>
+  </div>
+</div>
+
+<nav class="rooms" id="roomMenu" aria-label="Jump to a stop"></nav>
+<div class="hint">Drag to look around. Click an orange bubble to step to the next stop, or use the menu below. The floor plan shows where you are — tap a room to jump there.</div>
+
+<script src="pannellum.js"></script>
+<script>
+/*
+  M30 Flats bubble tour — Pannellum, self-hosted.
+  v3 (2026-12-03): floor-plan minimap (schematic, drawn from the walked
+  route) in the top-right corner with a live "you are here" dot; rooms
+  are clickable. Hotspot yaws are still first-pass estimates from each
+  panorama's content — fine-tune after Zach's click-through review.
+  Yaw key: 0 = center of the equirect image, yaw = 180 - (x_fraction * 360).
+*/
+var ORDER = ["s01","s02","s03","s04","s05","s06","s07","s08","s09","s10","s11","s12","s13","s14","s15"];
+var SCENES = {
+  "s01": { title:"1 · Entry",            file:"panoramas/stop-01.jpg", yaw:-18,
+           hotSpots:[ {pitch:-4, yaw:-18,  sceneId:"s02", text:"Open Plan"} ] },
+  "s02": { title:"2 · Open Plan",        file:"panoramas/stop-02.jpg", yaw:10,
+           hotSpots:[ {pitch:-4, yaw:-173, sceneId:"s01", text:"Entry", back:true},
+                      {pitch:-4, yaw:29,   sceneId:"s03", text:"Living Area"} ] },
+  "s03": { title:"3 · Living Area",      file:"panoramas/stop-03.jpg", yaw:0,
+           hotSpots:[ {pitch:-4, yaw:155,  sceneId:"s02", text:"Open Plan", back:true},
+                      {pitch:-4, yaw:0,    sceneId:"s04", text:"Living Room"} ] },
+  "s04": { title:"4 · Living Room",      file:"panoramas/stop-04.jpg", yaw:-5,
+           hotSpots:[ {pitch:-4, yaw:-169, sceneId:"s03", text:"Living Area", back:true},
+                      {pitch:-4, yaw:-15,  sceneId:"s05", text:"Toward Bedroom 1"} ] },
+  "s05": { title:"5 · Toward Bedroom 1", file:"panoramas/stop-05.jpg", yaw:0,
+           hotSpots:[ {pitch:-4, yaw:65,   sceneId:"s04", text:"Living Room", back:true},
+                      {pitch:-4, yaw:0,    sceneId:"s06", text:"Bedroom 1"} ] },
+  "s06": { title:"6 · Bedroom 1",        file:"panoramas/stop-06.jpg", yaw:30,
+           hotSpots:[ {pitch:-4, yaw:-169, sceneId:"s05", text:"Toward Bedroom 1", back:true},
+                      {pitch:-4, yaw:72,   sceneId:"s07", text:"Bathroom 1"} ] },
+  "s07": { title:"7 · Bathroom 1",       file:"panoramas/stop-07.jpg", yaw:10,
+           hotSpots:[ {pitch:-4, yaw:-155, sceneId:"s06", text:"Bedroom 1", back:true},
+                      {pitch:-4, yaw:11,   sceneId:"s08", text:"Bath Hall"} ] },
+  "s08": { title:"8 · Bath Hall",        file:"panoramas/stop-08.jpg", yaw:29,
+           hotSpots:[ {pitch:-4, yaw:-158, sceneId:"s07", text:"Bathroom 1", back:true},
+                      {pitch:-4, yaw:29,   sceneId:"s09", text:"Kitchen & Laundry"} ] },
+  "s09": { title:"9 · Kitchen & Laundry", file:"panoramas/stop-09.jpg", yaw:10,
+           hotSpots:[ {pitch:-4, yaw:-169, sceneId:"s08", text:"Bath Hall", back:true},
+                      {pitch:-4, yaw:11,   sceneId:"s10", text:"Dining"} ] },
+  "s10": { title:"10 · Dining",          file:"panoramas/stop-10.jpg", yaw:-20,
+           hotSpots:[ {pitch:-4, yaw:-155, sceneId:"s09", text:"Kitchen & Laundry", back:true},
+                      {pitch:-4, yaw:-43,  sceneId:"s11", text:"Bedroom 2"} ] },
+  "s11": { title:"11 · Bedroom 2",       file:"panoramas/stop-11.jpg", yaw:-30,
+           hotSpots:[ {pitch:-4, yaw:-158, sceneId:"s10", text:"Dining", back:true},
+                      {pitch:-4, yaw:-50,  sceneId:"s12", text:"Bathroom 2"} ] },
+  "s12": { title:"12 · Bathroom 2",      file:"panoramas/stop-12.jpg", yaw:-10,
+           hotSpots:[ {pitch:-4, yaw:-158, sceneId:"s11", text:"Bedroom 2", back:true},
+                      {pitch:-4, yaw:-11,  sceneId:"s13", text:"Water Closet"} ] },
+  "s13": { title:"13 · Water Closet",    file:"panoramas/stop-13.jpg", yaw:0,
+           hotSpots:[ {pitch:-4, yaw:-11,  sceneId:"s12", text:"Bathroom 2", back:true},
+                      {pitch:-4, yaw:11,   sceneId:"s14", text:"Kitchen & Balcony"} ] },
+  "s14": { title:"14 · Kitchen & Balcony", file:"panoramas/stop-14.jpg", yaw:-60,
+           hotSpots:[ {pitch:-4, yaw:164,  sceneId:"s13", text:"Water Closet", back:true},
+                      {pitch:-4, yaw:22,   sceneId:"s15", text:"Kitchen"} ] },
+  "s15": { title:"15 · Kitchen",         file:"panoramas/stop-15.jpg", yaw:11,
+           hotSpots:[ {pitch:-4, yaw:169,  sceneId:"s14", text:"Kitchen & Balcony", back:true} ] }
+};
+
+/* Minimap dot position per stop (SVG viewBox coordinates). */
+var POS = { s01:[91,126], s02:[92,64], s03:[37,102], s04:[37,130], s05:[56,57],
+            s06:[37,26], s07:[23,66], s08:[56,76], s09:[124,25], s10:[112,88],
+            s11:[180,121], s12:[127,119], s13:[127,140], s14:[175,25], s15:[175,71] };
+
+var scenesConfig = {};
+ORDER.forEach(function(id){
+  var s = SCENES[id];
+  scenesConfig[id] = { title: s.title, type:"equirectangular", panorama: s.file,
+    yaw: s.yaw, pitch: 0, hfov: 100,
+    hotSpots: s.hotSpots.map(function(h){
+      return { pitch:h.pitch, yaw:h.yaw, type:"scene", cssClass:"bubble" + (h.back ? " back" : ""),
+               sceneId:h.sceneId, text:h.text };
+    }) };
+});
+
+var viewer = pannellum.viewer("panorama", {
+  "default": { "firstScene":"s01", "sceneFadeDuration": 800, "autoLoad": true,
+               "compass": false, "showZoomCtrl": true, "showFullscreenCtrl": true },
+  "scenes": scenesConfig
+});
+
+var menu = document.getElementById("roomMenu");
+ORDER.forEach(function(id){
+  var b = document.createElement("button");
+  b.textContent = SCENES[id].title;
+  b.addEventListener("click", function(){ viewer.loadScene(id); });
+  menu.appendChild(b);
+});
+
+var mapdot = document.getElementById("mapdot");
+viewer.on("scenechange", function(id){
+  Array.prototype.forEach.call(menu.children, function(btn, i){
+    btn.classList.toggle("active", ORDER[i] === id);
+  });
+  if (POS[id]) mapdot.setAttribute("transform", "translate(" + POS[id][0] + "," + POS[id][1] + ")");
+});
+
+Array.prototype.forEach.call(document.querySelectorAll("#minimap [data-jump]"), function(g){
+  g.addEventListener("click", function(){ viewer.loadScene(g.getAttribute("data-jump")); });
+});
+var mm = document.getElementById("minimap"), mmToggle = document.getElementById("mmToggle");
+mmToggle.addEventListener("click", function(){
+  var collapsed = mm.classList.toggle("collapsed");
+  mmToggle.textContent = collapsed ? "+" : "–";
+});
+</script>
+</body>
+</html>
