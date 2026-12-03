@@ -50,6 +50,15 @@
   .path-pill.back { background:rgba(35,35,35,.88); animation:none; }
   @keyframes pillpulse { 0%,100% { box-shadow:0 3px 12px rgba(0,0,0,.45); } 50% { box-shadow:0 3px 20px rgba(242,101,34,.85); } }
   #mapdot .core { fill:#f26522; stroke:#fff; stroke-width:1.5; }
+  #pathlayer polyline { fill:none; stroke:#f26522; stroke-width:1.4; stroke-dasharray:3.5 2.5; opacity:.75; }
+  #pathlayer .stopdot { fill:#fff; stroke:#44403a; stroke-width:0.8; cursor:pointer; }
+  #pathlayer .stopdot:hover { fill:#f26522; }
+  .mapcap { padding:6px 9px 8px; font-size:10.5px; line-height:1.45; color:#bdb6a6; border-top:1px solid #333; }
+  #nextBar { display:flex; align-items:center; justify-content:center; gap:9px; margin:8px auto 0;
+    background:#1c1c1e; color:#fff; border:1px solid #3a3a3c; border-radius:999px; padding:7px 16px;
+    font-size:13.5px; font-weight:600; cursor:pointer; width:fit-content; max-width:92%; }
+  #nextBar:hover { border-color:var(--orange); }
+  #nextArrow { display:inline-block; color:var(--orange); font-size:15px; transition:transform .12s linear; }
   #mapdot .pulse { fill:rgba(242,101,34,.35); animation:mpulse 1.8s ease-out infinite; }
   @keyframes mpulse { 0% { r:5; opacity:.8; } 100% { r:11; opacity:0; } }
   #walkBtn { background:var(--orange); color:#fff; border:1px solid var(--orange); border-radius:999px;
@@ -78,7 +87,7 @@
       <g data-jump="s04"><polygon class="room" points="24,30 118,22 118,58 99,58 99,82 24,82" fill="#a9a49a"/><text x="58" y="52" style="font-size:6.5px" fill="#3f3b34">BALCONY</text></g>
       <g data-jump="s03"><rect class="room" x="25" y="82" width="72" height="84" fill="#cfccc0"/>
         <rect x="28" y="100" width="10" height="44" fill="#8b887c"/><rect x="48" y="112" width="12" height="22" fill="#a09c8f"/>
-        <text x="61" y="128" fill="#44403a">LIVING</text></g>
+        <text x="61" y="148" fill="#44403a">LIVING</text></g>
       <g data-jump="s05"><rect class="room" x="98" y="48" width="47" height="70" fill="#cfccc0"/>
         <rect x="106" y="56" width="36" height="48" fill="#e6e3d8" stroke="#8b887c" stroke-width="0.6"/>
         <rect x="136" y="60" width="6" height="17" fill="#f4f1e8"/><rect x="136" y="81" width="6" height="17" fill="#f4f1e8"/>
@@ -89,16 +98,16 @@
         <rect x="133" y="122" width="11" height="15" fill="#e6e3d8"/><rect x="133" y="139" width="11" height="15" fill="#e6e3d8"/>
         <text x="118" y="127" style="font-size:6px" fill="#44403a">BATH 1</text></g>
       <g data-jump="s07"><ellipse cx="137" cy="169" rx="5" ry="6.5" fill="#e6e3d8" stroke="#8b887c" stroke-width="0.6"/></g>
-      <text x="95" y="176" style="font-size:6px" fill="#44403a">OPEN</text>
-      <text x="120" y="197" style="font-size:5.5px" fill="#44403a">ENTRY</text>
-      <g data-jump="s08"><rect class="room" x="118" y="198" width="17" height="20" fill="#c4c1b4"/><text x="126" y="211" style="font-size:5px" fill="#44403a">W/D</text></g>
+      <text x="76" y="176" style="font-size:6px" fill="#44403a">OPEN</text>
+      <text x="110" y="200" style="font-size:5.5px" fill="#44403a">ENTRY</text>
+      <g data-jump="s08"><rect class="room" x="118" y="198" width="17" height="20" fill="#c4c1b4"/></g>
       <g data-jump="s11"><rect class="room" x="25" y="195" width="72" height="63" fill="#cfccc0"/>
         <rect x="25" y="198" width="13" height="58" fill="#b3b09f"/>
         <rect x="73" y="198" width="25" height="60" fill="#ddd9cc" stroke="#8b887c" stroke-width="0.7"/>
         <rect x="80" y="218" width="10" height="14" fill="#b3b09f"/>
         <text x="47" y="252" fill="#44403a">KITCHEN</text></g>
       <g data-jump="s09"><rect x="100" y="203" width="5" height="8" fill="#8b887c"/><rect x="100" y="218" width="5" height="8" fill="#8b887c"/><rect x="100" y="233" width="5" height="8" fill="#8b887c"/><rect x="100" y="248" width="5" height="8" fill="#8b887c"/>
-        <text x="113" y="250" style="font-size:6px" fill="#44403a">DINING</text></g>
+        <text transform="rotate(90 110 228)" x="110" y="228" style="font-size:6px" fill="#44403a">DINING</text></g>
       <g data-jump="s10"><rect class="room" x="23" y="262" width="74" height="44" fill="#a9a49a"/><text x="60" y="286" style="font-size:6.5px" fill="#3f3b34">BALCONY</text></g>
       <g data-jump="s13"><rect class="room" x="120" y="195" width="45" height="50" fill="#c4c1b4"/>
         <rect x="122" y="216" width="20" height="24" fill="#e6e3d8" stroke="#8b887c" stroke-width="0.6"/>
@@ -110,11 +119,14 @@
         <rect x="150" y="262" width="6" height="15" fill="#f4f1e8"/><rect x="150" y="280" width="6" height="15" fill="#f4f1e8"/>
         <rect x="100" y="273" width="15" height="13" fill="#bdb9aa"/><rect x="100" y="288" width="15" height="13" fill="#bdb9aa"/>
         <text x="131" y="253" fill="#44403a">BED 2</text></g>
-      <g id="mapdot" transform="translate(140,190)"><circle class="pulse" r="8"/><circle class="core" r="4.5"/></g>
+      <g id="pathlayer"></g>
+      <g id="mapdot" transform="translate(136,188)"><circle class="pulse" r="8"/><circle class="core" r="4.5"/></g>
     </svg>
+    <div class="mapcap">Dots = each camera stop, dashed line = the walk. Tap a room or a dot to view it.</div>
   </div>
 </div>
 
+<div id="nextBar" role="button" aria-label="Go to the next stop"><span id="nextArrow">↑</span><span id="nextLabel">Next stop</span></div>
 <nav class="rooms" id="roomMenu" aria-label="Jump to a stop"><button id="walkBtn" type="button">▶ Guided walk</button></nav>
 <div class="hint">Follow the orange labels on the floor to walk the unit, or press Guided walk and it will take you through every room. Drag anytime to look around.</div>
 
@@ -177,9 +189,9 @@ var SCENES = {
 };
 
 /* Minimap dot position per stop (SVG viewBox coordinates). */
-var POS = { s01:[140,190], s02:[95,183], s03:[61,124], s04:[70,54],
+var POS = { s01:[136,188], s02:[95,183], s03:[61,124], s04:[70,54],
             s05:[122,84], s06:[100,141], s07:[137,169], s08:[126,208],
-            s09:[106,230], s10:[60,284], s11:[58,228], s12:[128,272],
+            s09:[102,246], s10:[60,284], s11:[50,224], s12:[128,272],
             s13:[140,228], s14:[153,205] };
 
 function makePill(div, args){
@@ -232,6 +244,48 @@ function syncUI(id){
 }
 viewer.on("load", function(){ syncUI(viewer.getScene()); });
 viewer.on("scenechange", function(id){ syncUI(id); });
+
+/* Walk path + a dot at every camera stop, drawn from POS in walk order. */
+(function buildPath(){
+  var layer = document.getElementById("pathlayer");
+  var NS = "http://www.w3.org/2000/svg";
+  var line = document.createElementNS(NS, "polyline");
+  line.setAttribute("points", ORDER.map(function(id){ return POS[id][0] + "," + POS[id][1]; }).join(" "));
+  layer.appendChild(line);
+  ORDER.forEach(function(id){
+    var c = document.createElementNS(NS, "circle");
+    c.setAttribute("cx", POS[id][0]); c.setAttribute("cy", POS[id][1]);
+    c.setAttribute("r", 2.4); c.setAttribute("class", "stopdot");
+    c.addEventListener("click", function(){ stopWalk(); viewer.loadScene(id); });
+    layer.appendChild(c);
+  });
+})();
+
+/* Next-stop direction bar: the arrow always points toward the next stop,
+   even when it is in another room — turn until the arrow points up. */
+var nextBar = document.getElementById("nextBar"),
+    nextArrow = document.getElementById("nextArrow"),
+    nextLabel = document.getElementById("nextLabel"),
+    nextTarget = null;
+function computeNext(){
+  var hs = SCENES[currentScene].hotSpots;
+  for (var i = 0; i < hs.length; i++){
+    if (!hs[i].back) return { yaw: hs[i].yaw, sceneId: hs[i].sceneId, text: hs[i].text };
+  }
+  return { yaw: 0, sceneId: "s01", text: "Entry" };
+}
+setInterval(function(){
+  if (!nextTarget || nextTarget.for !== currentScene){
+    var n = computeNext();
+    nextTarget = { for: currentScene, yaw: n.yaw, sceneId: n.sceneId };
+    nextLabel.textContent = "Next: " + n.text + " — tap to go";
+  }
+  var bearing = ((nextTarget.yaw - viewer.getYaw()) % 360 + 540) % 360 - 180;
+  nextArrow.style.transform = "rotate(" + bearing + "deg)";
+}, 120);
+nextBar.addEventListener("click", function(){
+  if (nextTarget){ stopWalk(); viewer.loadScene(nextTarget.sceneId); }
+});
 
 /* Guided walk: step through every stop in order until the end or any tap. */
 var walkTimer = null, walkBtn = document.getElementById("walkBtn");
