@@ -164,7 +164,7 @@
   <div id="sheetGrid"></div>
   <button id="walkBtn" type="button">&#9654; Guided walk - play the whole tour</button>
 </div>
-<div class="hint">Tap any numbered dot to jump straight to that stop, or use the Next button below - the dots show where each stop sits, even through walls. The floor plan tracks you as well.</div>
+<div class="hint">Use Next and Back below to walk the tour, tap All rooms to jump anywhere, or tap a room on the floor plan - it tracks where you are.</div>
 
 <script src="pannellum.js"></script>
 <script>
@@ -253,12 +253,7 @@ ORDER.forEach(function(id){
   var s = SCENES[id];
   scenesConfig[id] = { title: s.title, type:"equirectangular", panorama: s.file,
     yaw: s.yaw, pitch: 0, hfov: 100,
-    hotSpots: (DOTS[id] || []).map(function(d){
-      return { pitch:-6, yaw:d.yaw, type:"scene", cssClass:"pathdot",
-               sceneId:d.t, text:d.label,
-               createTooltipFunc: makeDot,
-               createTooltipArgs: { num: d.num, label: d.label, t: d.t } };
-    }) };
+    hotSpots: [] };
 });
 
 var viewer = pannellum.viewer("panorama", {
