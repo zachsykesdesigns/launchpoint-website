@@ -56,8 +56,10 @@
   @keyframes pillpulse { 0%,100% { box-shadow:0 3px 12px rgba(0,0,0,.45); } 50% { box-shadow:0 3px 20px rgba(242,101,34,.85); } }
   #mapdot .core { fill:#f26522; stroke:#fff; stroke-width:1.5; }
   #pathlayer polyline { fill:none; stroke:#f26522; stroke-width:1.4; stroke-dasharray:3.5 2.5; opacity:.75; }
-  #pathlayer .stopdot { fill:#fff; stroke:#44403a; stroke-width:0.8; cursor:pointer; }
-  #pathlayer .stopdot:hover { fill:#f26522; }
+  #pathlayer .stopdot { stroke:#1c1c1e; stroke-width:0.7; cursor:pointer; }
+  #pathlayer .stopnum { font:700 6.4px system-ui, sans-serif; text-anchor:middle;
+    pointer-events:none; }
+  #pathlayer g:hover .stopdot { stroke:#fff; stroke-width:1.2; }
   .mapcap { padding:6px 9px 8px; font-size:10.5px; line-height:1.45; color:#bdb6a6; border-top:1px solid #333; }
   #controlBar { display:flex; align-items:center; gap:8px; padding:10px 12px;
     background:#141414; border-top:1px solid #2c2c2e; flex:0 0 auto; }
@@ -216,6 +218,12 @@ var POS = { s01:[136,188], s02:[95,183], s03:[61,124], s04:[70,54],
             s09:[102,246], s10:[60,284], s11:[50,224], s12:[128,272],
             s13:[140,228], s14:[153,205] };
 
+/* One color per stop: used for the in-view numbered dots AND the map. */
+var COLORS = { s01:["#E6194B","#fff"], s02:["#4363D8","#fff"], s03:["#3CB44B","#fff"],
+  s04:["#F58231","#fff"], s05:["#911EB4","#fff"], s06:["#FFC107","#111"], s07:["#00BCD4","#111"],
+  s08:["#F032E6","#fff"], s09:["#8BC34A","#111"], s10:["#FF7043","#fff"], s11:["#5C6BC0","#fff"],
+  s12:["#26A69A","#fff"], s13:["#AB47BC","#fff"], s14:["#EF5350","#fff"] };
+
 var DOTS = {"s01": [{"t": "s03", "yaw": -12, "num": 3, "label": "Living Room"}, {"t": "s04", "yaw": -35, "num": 4, "label": "Living Balcony"}, {"t": "s05", "yaw": -53, "num": 5, "label": "Bedroom 1"}, {"t": "s06", "yaw": -24, "num": 6, "label": "Bathroom 1"}, {"t": "s07", "yaw": -64, "num": 7, "label": "Water Closet"}, {"t": "s08", "yaw": 92, "num": 8, "label": "Kitchen & Laundry"}, {"t": "s09", "yaw": 89, "num": 9, "label": "Dining"}, {"t": "s10", "yaw": 81, "num": 10, "label": "Balcony"}, {"t": "s11", "yaw": 52, "num": 11, "label": "Kitchen"}, {"t": "s12", "yaw": 114, "num": 12, "label": "Bedroom 2"}, {"t": "s13", "yaw": 125, "num": 13, "label": "Bathroom 2"}, {"t": "s14", "yaw": 164, "num": 14, "label": "Water Closet"}], "s02": [{"t": "s01", "yaw": -91, "num": 1, "label": "Entry"}, {"t": "s04", "yaw": 17, "num": 4, "label": "Living Balcony"}, {"t": "s05", "yaw": -9, "num": 5, "label": "Bedroom 1"}, {"t": "s06", "yaw": -1, "num": 6, "label": "Bathroom 1"}, {"t": "s07", "yaw": -66, "num": 7, "label": "Water Closet"}, {"t": "s08", "yaw": -123, "num": 8, "label": "Kitchen & Laundry"}, {"t": "s09", "yaw": -168, "num": 9, "label": "Dining"}, {"t": "s10", "yaw": 167, "num": 10, "label": "Balcony"}, {"t": "s11", "yaw": 138, "num": 11, "label": "Kitchen"}, {"t": "s12", "yaw": -154, "num": 12, "label": "Bedroom 2"}, {"t": "s13", "yaw": -129, "num": 13, "label": "Bathroom 2"}, {"t": "s14", "yaw": -105, "num": 14, "label": "Water Closet"}], "s03": [{"t": "s01", "yaw": 46, "num": 1, "label": "Entry"}, {"t": "s02", "yaw": 26, "num": 2, "label": "Open Plan"}, {"t": "s05", "yaw": 120, "num": 5, "label": "Bedroom 1"}, {"t": "s06", "yaw": 63, "num": 6, "label": "Bathroom 1"}, {"t": "s07", "yaw": 56, "num": 7, "label": "Water Closet"}, {"t": "s08", "yaw": 34, "num": 8, "label": "Kitchen & Laundry"}, {"t": "s09", "yaw": 15, "num": 9, "label": "Dining"}, {"t": "s10", "yaw": -4, "num": 10, "label": "Balcony"}, {"t": "s11", "yaw": -10, "num": 11, "label": "Kitchen"}, {"t": "s12", "yaw": 21, "num": 12, "label": "Bedroom 2"}, {"t": "s13", "yaw": 34, "num": 13, "label": "Bathroom 2"}, {"t": "s14", "yaw": 45, "num": 14, "label": "Water Closet"}], "s04": [{"t": "s01", "yaw": -48, "num": 1, "label": "Entry"}, {"t": "s02", "yaw": -63, "num": 2, "label": "Open Plan"}, {"t": "s03", "yaw": -81, "num": 3, "label": "Living Room"}, {"t": "s06", "yaw": -55, "num": 6, "label": "Bathroom 1"}, {"t": "s07", "yaw": -44, "num": 7, "label": "Water Closet"}, {"t": "s08", "yaw": -54, "num": 8, "label": "Kitchen & Laundry"}, {"t": "s09", "yaw": -65, "num": 9, "label": "Dining"}, {"t": "s10", "yaw": -77, "num": 10, "label": "Balcony"}, {"t": "s11", "yaw": -81, "num": 11, "label": "Kitchen"}, {"t": "s12", "yaw": -59, "num": 12, "label": "Bedroom 2"}, {"t": "s13", "yaw": -52, "num": 13, "label": "Bathroom 2"}, {"t": "s14", "yaw": -45, "num": 14, "label": "Water Closet"}], "s05": [{"t": "s01", "yaw": 101, "num": 1, "label": "Entry"}, {"t": "s02", "yaw": 78, "num": 2, "label": "Open Plan"}, {"t": "s03", "yaw": 36, "num": 3, "label": "Living Room"}, {"t": "s04", "yaw": -27, "num": 4, "label": "Living Balcony"}, {"t": "s07", "yaw": 103, "num": 7, "label": "Water Closet"}, {"t": "s08", "yaw": 95, "num": 8, "label": "Kitchen & Laundry"}, {"t": "s09", "yaw": 86, "num": 9, "label": "Dining"}, {"t": "s10", "yaw": 76, "num": 10, "label": "Balcony"}, {"t": "s11", "yaw": 66, "num": 11, "label": "Kitchen"}, {"t": "s12", "yaw": 95, "num": 12, "label": "Bedroom 2"}, {"t": "s13", "yaw": 100, "num": 13, "label": "Bathroom 2"}, {"t": "s14", "yaw": 107, "num": 14, "label": "Water Closet"}], "s06": [{"t": "s01", "yaw": 7, "num": 1, "label": "Entry"}, {"t": "s02", "yaw": -38, "num": 2, "label": "Open Plan"}, {"t": "s03", "yaw": -144, "num": 3, "label": "Living Room"}, {"t": "s04", "yaw": 168, "num": 4, "label": "Living Balcony"}, {"t": "s05", "yaw": 128, "num": 5, "label": "Bedroom 1"}, {"t": "s08", "yaw": -10, "num": 8, "label": "Kitchen & Laundry"}, {"t": "s09", "yaw": -30, "num": 9, "label": "Dining"}, {"t": "s10", "yaw": -47, "num": 10, "label": "Balcony"}, {"t": "s11", "yaw": -62, "num": 11, "label": "Kitchen"}, {"t": "s12", "yaw": -19, "num": 12, "label": "Bedroom 2"}, {"t": "s13", "yaw": -6, "num": 13, "label": "Bathroom 2"}, {"t": "s14", "yaw": 9, "num": 14, "label": "Water Closet"}], "s07": [{"t": "s01", "yaw": 42, "num": 1, "label": "Entry"}, {"t": "s02", "yaw": -27, "num": 2, "label": "Open Plan"}, {"t": "s03", "yaw": -76, "num": 3, "label": "Living Room"}, {"t": "s04", "yaw": -105, "num": 4, "label": "Living Balcony"}, {"t": "s05", "yaw": -125, "num": 5, "label": "Bedroom 1"}, {"t": "s06", "yaw": -82, "num": 6, "label": "Bathroom 1"}, {"t": "s09", "yaw": 20, "num": 9, "label": "Dining"}, {"t": "s10", "yaw": 11, "num": 10, "label": "Balcony"}, {"t": "s11", "yaw": -13, "num": 11, "label": "Kitchen"}, {"t": "s12", "yaw": 40, "num": 12, "label": "Bedroom 2"}, {"t": "s13", "yaw": 48, "num": 13, "label": "Bathroom 2"}, {"t": "s14", "yaw": 69, "num": 14, "label": "Water Closet"}], "s08": [{"t": "s01", "yaw": -145, "num": 1, "label": "Entry"}, {"t": "s02", "yaw": -68, "num": 2, "label": "Open Plan"}, {"t": "s03", "yaw": -81, "num": 3, "label": "Living Room"}, {"t": "s04", "yaw": -99, "num": 4, "label": "Living Balcony"}, {"t": "s05", "yaw": -117, "num": 5, "label": "Bedroom 1"}, {"t": "s06", "yaw": -98, "num": 6, "label": "Bathroom 1"}, {"t": "s07", "yaw": -134, "num": 7, "label": "Water Closet"}, {"t": "s10", "yaw": 20, "num": 10, "label": "Balcony"}, {"t": "s11", "yaw": -17, "num": 11, "label": "Kitchen"}, {"t": "s12", "yaw": 63, "num": 12, "label": "Bedroom 2"}, {"t": "s13", "yaw": 96, "num": 13, "label": "Bathroom 2"}, {"t": "s14", "yaw": 158, "num": 14, "label": "Water Closet"}], "s09": [{"t": "s01", "yaw": -152, "num": 1, "label": "Entry"}, {"t": "s02", "yaw": -115, "num": 2, "label": "Open Plan"}, {"t": "s03", "yaw": -103, "num": 3, "label": "Living Room"}, {"t": "s04", "yaw": -112, "num": 4, "label": "Living Balcony"}, {"t": "s05", "yaw": -128, "num": 5, "label": "Bedroom 1"}, {"t": "s06", "yaw": -120, "num": 6, "label": "Bathroom 1"}, {"t": "s07", "yaw": -146, "num": 7, "label": "Water Closet"}, {"t": "s08", "yaw": -153, "num": 8, "label": "Kitchen & Laundry"}, {"t": "s11", "yaw": -54, "num": 11, "label": "Kitchen"}, {"t": "s12", "yaw": 104, "num": 12, "label": "Bedroom 2"}, {"t": "s13", "yaw": 174, "num": 13, "label": "Bathroom 2"}, {"t": "s14", "yaw": -172, "num": 14, "label": "Water Closet"}], "s10": [{"t": "s01", "yaw": -53, "num": 1, "label": "Entry"}, {"t": "s02", "yaw": -34, "num": 2, "label": "Open Plan"}, {"t": "s03", "yaw": -15, "num": 3, "label": "Living Room"}, {"t": "s04", "yaw": -17, "num": 4, "label": "Living Balcony"}, {"t": "s05", "yaw": -32, "num": 5, "label": "Bedroom 1"}, {"t": "s06", "yaw": -30, "num": 6, "label": "Bathroom 1"}, {"t": "s07", "yaw": -48, "num": 7, "label": "Water Closet"}, {"t": "s08", "yaw": -55, "num": 8, "label": "Kitchen & Laundry"}, {"t": "s09", "yaw": -62, "num": 9, "label": "Dining"}, {"t": "s12", "yaw": -94, "num": 12, "label": "Bedroom 2"}, {"t": "s13", "yaw": -69, "num": 13, "label": "Bathroom 2"}, {"t": "s14", "yaw": -64, "num": 14, "label": "Water Closet"}], "s11": [{"t": "s01", "yaw": 59, "num": 1, "label": "Entry"}, {"t": "s02", "yaw": 79, "num": 2, "label": "Open Plan"}, {"t": "s03", "yaw": 120, "num": 3, "label": "Living Room"}, {"t": "s04", "yaw": 120, "num": 4, "label": "Living Balcony"}, {"t": "s05", "yaw": 99, "num": 5, "label": "Bedroom 1"}, {"t": "s06", "yaw": 96, "num": 6, "label": "Bathroom 1"}, {"t": "s07", "yaw": 69, "num": 7, "label": "Water Closet"}, {"t": "s08", "yaw": 48, "num": 8, "label": "Kitchen & Laundry"}, {"t": "s09", "yaw": 14, "num": 9, "label": "Dining"}, {"t": "s10", "yaw": -44, "num": 10, "label": "Balcony"}, {"t": "s13", "yaw": 34, "num": 13, "label": "Bathroom 2"}, {"t": "s14", "yaw": 47, "num": 14, "label": "Water Closet"}], "s12": [{"t": "s01", "yaw": 134, "num": 1, "label": "Entry"}, {"t": "s02", "yaw": 160, "num": 2, "label": "Open Plan"}, {"t": "s03", "yaw": 164, "num": 3, "label": "Living Room"}, {"t": "s04", "yaw": 154, "num": 4, "label": "Living Balcony"}, {"t": "s05", "yaw": 141, "num": 5, "label": "Bedroom 1"}, {"t": "s06", "yaw": 151, "num": 6, "label": "Bathroom 1"}, {"t": "s07", "yaw": 134, "num": 7, "label": "Water Closet"}, {"t": "s08", "yaw": 141, "num": 8, "label": "Kitchen & Laundry"}, {"t": "s09", "yaw": -176, "num": 9, "label": "Dining"}, {"t": "s10", "yaw": -121, "num": 10, "label": "Balcony"}, {"t": "s11", "yaw": -162, "num": 11, "label": "Kitchen"}, {"t": "s14", "yaw": 119, "num": 14, "label": "Water Closet"}], "s13": [{"t": "s01", "yaw": 57, "num": 1, "label": "Entry"}, {"t": "s02", "yaw": 96, "num": 2, "label": "Open Plan"}, {"t": "s03", "yaw": 89, "num": 3, "label": "Living Room"}, {"t": "s04", "yaw": 73, "num": 4, "label": "Living Balcony"}, {"t": "s05", "yaw": 59, "num": 5, "label": "Bedroom 1"}, {"t": "s06", "yaw": 76, "num": 6, "label": "Bathroom 1"}, {"t": "s07", "yaw": 54, "num": 7, "label": "Water Closet"}, {"t": "s08", "yaw": 86, "num": 8, "label": "Kitchen & Laundry"}, {"t": "s09", "yaw": 167, "num": 9, "label": "Dining"}, {"t": "s10", "yaw": 176, "num": 10, "label": "Balcony"}, {"t": "s11", "yaw": 139, "num": 11, "label": "Kitchen"}, {"t": "s12", "yaw": -144, "num": 12, "label": "Bedroom 2"}], "s14": [{"t": "s02", "yaw": 53, "num": 2, "label": "Open Plan"}, {"t": "s03", "yaw": 33, "num": 3, "label": "Living Room"}, {"t": "s04", "yaw": 13, "num": 4, "label": "Living Balcony"}, {"t": "s05", "yaw": -2, "num": 5, "label": "Bedroom 1"}, {"t": "s06", "yaw": 24, "num": 6, "label": "Bathroom 1"}, {"t": "s07", "yaw": 8, "num": 7, "label": "Water Closet"}, {"t": "s08", "yaw": 80, "num": 8, "label": "Kitchen & Laundry"}, {"t": "s09", "yaw": 113, "num": 9, "label": "Dining"}, {"t": "s10", "yaw": 114, "num": 10, "label": "Balcony"}, {"t": "s11", "yaw": 84, "num": 11, "label": "Kitchen"}, {"t": "s12", "yaw": 144, "num": 12, "label": "Bedroom 2"}, {"t": "s13", "yaw": 135, "num": 13, "label": "Bathroom 2"}]};
 
 function makePill(div, args){
@@ -227,9 +235,13 @@ function makePill(div, args){
 
 function makeDot(div, args){
   var d = document.createElement("span");
+  var c = COLORS[args.t] || ["#151515", "#fff"];
   d.className = "nav-dot";
   d.textContent = args.num;
   d.title = args.label;
+  d.style.background = c[0];
+  d.style.color = c[1];
+  d.style.borderColor = "rgba(255,255,255,.9)";
   div.appendChild(d);
 }
 
@@ -247,7 +259,7 @@ ORDER.forEach(function(id){
       return { pitch:-6, yaw:d.yaw, type:"scene", cssClass:"pathdot",
                sceneId:d.t, text:d.label,
                createTooltipFunc: makeDot,
-               createTooltipArgs: { num: d.num, label: d.label } };
+               createTooltipArgs: { num: d.num, label: d.label, t: d.t } };
     })) };
 });
 
@@ -294,11 +306,20 @@ viewer.on("scenechange", function(id){ syncUI(id); });
   line.setAttribute("points", ORDER.map(function(id){ return POS[id][0] + "," + POS[id][1]; }).join(" "));
   layer.appendChild(line);
   ORDER.forEach(function(id){
+    var g = document.createElementNS(NS, "g");
+    g.style.cursor = "pointer";
     var c = document.createElementNS(NS, "circle");
     c.setAttribute("cx", POS[id][0]); c.setAttribute("cy", POS[id][1]);
-    c.setAttribute("r", 2.4); c.setAttribute("class", "stopdot");
-    c.addEventListener("click", function(){ stopWalk(); viewer.loadScene(id); });
-    layer.appendChild(c);
+    c.setAttribute("r", 5.4); c.setAttribute("class", "stopdot");
+    c.setAttribute("fill", COLORS[id][0]);
+    var t = document.createElementNS(NS, "text");
+    t.setAttribute("x", POS[id][0]); t.setAttribute("y", POS[id][1] + 2.3);
+    t.setAttribute("class", "stopnum");
+    t.setAttribute("fill", COLORS[id][1]);
+    t.textContent = parseInt(id.substring(1), 10);
+    g.appendChild(c); g.appendChild(t);
+    g.addEventListener("click", function(){ stopWalk(); viewer.loadScene(id); });
+    layer.appendChild(g);
   });
 })();
 
