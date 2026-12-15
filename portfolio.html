@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zach Sykes — Design &amp; Marketing Portfolio</title>
+<meta name="description" content="Portfolio of Zach Sykes, designer and marketer: interactive 3D walkthroughs, website designs and revamps, marketing campaigns, and storefront design.">
+<link rel="icon" type="image/png" href="portfolio-mark.png">
+<link rel="apple-touch-icon" href="portfolio-mark.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Zach Sykes — Design &amp; Marketing Portfolio">
+<meta property="og:description" content="Interactive 3D walkthroughs, website designs and revamps, marketing campaigns, and storefront design — the work of Zach Sykes.">
+<meta property="og:image" content="portfolio-mark.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=14">
+<style>
+/* ---- Jobs portfolio (page-scoped; shared style.css untouched; adapted from the polished portfolio preview) ---- */
+::selection { background:rgba(232,89,12,0.22); }
+a:focus-visible, .btn:focus-visible, video:focus-visible, iframe:focus-visible { outline:3px solid rgba(232,89,12,0.55); outline-offset:2px; }
+.pf-hero h1, main .section h2 { text-wrap:balance; }
+
+/* Hero — pure black, site type scale */
+.pf-hero { background:#000; color:#fff; padding:150px 0 76px; }
+.pf-hero .mark { width:92px; height:92px; border-radius:20px; display:block; margin-bottom:28px; border:1px solid rgba(255,255,255,0.16); box-shadow:0 14px 34px rgba(0,0,0,0.55); }
+.pf-hero .hero-eyebrow { color:var(--accent); }
+.pf-hero h1 { font-size:clamp(2.5rem,5vw,3.6rem); font-weight:900; line-height:1.08; letter-spacing:-0.03em; margin:0 0 18px; }
+.pf-hero h1 .accent { color:var(--accent); }
+.pf-hero p.lede { color:rgba(255,255,255,0.78); max-width:680px; font-size:1.1rem; line-height:1.7; margin-bottom:32px; }
+
+/* Stat band — one orange rule on top, tabular numbers */
+.pf-stats { background:var(--dark); color:#fff; border-top:3px solid var(--accent); }
+.pf-stats .container { display:grid; grid-template-columns:repeat(5,1fr); gap:28px; padding-top:44px; padding-bottom:44px; }
+.pf-stat .num { font-size:1.95rem; font-weight:800; color:var(--accent); letter-spacing:-0.02em; font-variant-numeric:tabular-nums; line-height:1.15; margin-bottom:6px; }
+.pf-stat .lbl { color:rgba(255,255,255,0.72); font-size:.92rem; line-height:1.5; }
+
+/* Case blocks */
+.case { border-top:1px solid var(--line); }
+.case-head { display:flex; gap:22px; align-items:center; flex-wrap:wrap; margin-bottom:20px; }
+.case-head img.badge-img { width:112px; height:112px; object-fit:contain; border-radius:12px; background:#fff; border:1px solid var(--line); padding:10px; }
+.case-head img.badge-img.badge-dark { background:var(--dark); border-color:var(--dark); }
+.case h2 { margin:0 0 6px; line-height:1.15; }
+.case .role { color:var(--accent-dark); font-weight:700; font-size:.9rem; text-transform:uppercase; letter-spacing:.07em; margin:0; }
+.case .section-lead, .case .container > ul { max-width:860px; }
+.case .container > ul { list-style:none; margin:6px 0 14px; color:var(--ink-soft); }
+.case .container > ul li { position:relative; padding-left:26px; margin-bottom:11px; line-height:1.65; }
+.case .container > ul li::before { content:""; position:absolute; left:1px; top:.58em; width:7px; height:7px; border-radius:2px; background:var(--accent); }
+
+/* Skill cards — one small orange tab per card */
+#skills .card::before { content:""; position:absolute; top:0; left:28px; width:34px; height:3px; border-radius:0 0 3px 3px; background:var(--accent); }
+
+/* Featured 3D walkthrough — dark showcase */
+.tour-feature { background:#000; color:#fff; }
+.tour-feature .section-eyebrow { color:var(--accent); }
+.tour-feature h2 { color:#fff; }
+.tour-feature .section-lead { color:rgba(255,255,255,0.78); max-width:860px; }
+.tour-feature ul { list-style:none; margin:6px 0 14px; color:rgba(255,255,255,0.82); max-width:860px; padding:0; }
+.tour-feature ul li { position:relative; padding-left:26px; margin-bottom:11px; line-height:1.65; }
+.tour-feature ul li::before { content:""; position:absolute; left:1px; top:.58em; width:7px; height:7px; border-radius:2px; background:var(--accent); }
+.tour-frame { position:relative; margin:28px 0 8px; border-radius:16px; overflow:hidden; border:1px solid rgba(255,255,255,0.18); box-shadow:0 24px 60px rgba(0,0,0,0.5); background:#0b0e13 url('images/m30/video-poster.jpg') center/cover no-repeat; aspect-ratio:16/9; }
+.tour-frame iframe { position:absolute; inset:0; width:100%; height:100%; border:0; display:block; }
+.tour-note { color:rgba(255,255,255,0.55); font-size:.9rem; margin:10px 0 0; }
+.tour-feature .link-buttons a { background:var(--accent); border-color:var(--accent); color:#fff; }
+.tour-feature .link-buttons a:hover { background:var(--accent-dark); border-color:var(--accent-dark); }
+.tour-feature .link-buttons a.alt { background:transparent; color:#fff; border-color:rgba(255,255,255,0.35); }
+.tour-feature .link-buttons a.alt:hover { background:transparent; color:var(--accent); border-color:var(--accent); }
+
+/* Video cards — capped width so vertical video never blows up the layout */
+.vid-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,320px)); justify-content:center; align-items:start; gap:20px; margin:24px 0 10px; }
+.vid-card { background:#fff; border:1px solid var(--line); border-radius:12px; overflow:hidden; box-shadow:0 2px 10px rgba(16,20,24,0.05); transition:transform .2s, box-shadow .2s; }
+.vid-card:hover { transform:translateY(-3px); box-shadow:0 14px 32px rgba(16,20,24,0.10); }
+.vid-card video { width:100%; display:block; background:#000; aspect-ratio:9/16; object-fit:contain; }
+.vid-card img.cover-img { width:100%; display:block; aspect-ratio:16/9; object-fit:cover; }
+.vid-card p { padding:12px 14px; margin:0; font-size:.9rem; line-height:1.55; color:var(--muted); }
+
+/* Swipe rails — one image height per rail, captions aligned */
+.scroll-strip { gap:18px; padding-bottom:18px; }
+.strip-card { flex-basis:240px; box-shadow:0 2px 8px rgba(16,20,24,0.04); }
+.strip-card:hover { box-shadow:0 12px 28px rgba(16,20,24,0.10); }
+.strip-card img, .strip-card.wide-card img { aspect-ratio:auto; height:300px; object-fit:cover; }
+.strip-card.wide-card { flex-basis:500px; }
+.strip-card.sq-card { flex-basis:300px; }
+.strip-card figcaption { padding:12px 14px; }
+
+/* Work-page link buttons */
+.link-buttons { display:flex; flex-wrap:wrap; gap:12px; margin-top:28px; }
+.link-buttons a { display:inline-block; padding:12px 22px; border-radius:10px; background:var(--ink); color:#fff; text-decoration:none; font-weight:700; font-size:.95rem; border:2px solid var(--ink); transition:transform .15s, background .2s, border-color .2s, color .2s; }
+.link-buttons a:hover { background:var(--accent); border-color:var(--accent); transform:translateY(-2px); }
+.link-buttons a.alt { background:#fff; color:var(--ink); border-color:var(--line); }
+.link-buttons a.alt:hover { background:#fff; color:var(--accent-dark); border-color:var(--accent); transform:translateY(-2px); }
+
+/* Testimonial */
+.quote-card { background:var(--bg-alt); border:1px solid var(--line); border-left:4px solid var(--accent); border-radius:14px; padding:28px 30px; }
+.quote-card blockquote { font-size:1.08rem; line-height:1.65; color:var(--ink-soft); margin:0 0 14px; }
+.quote-card .who { font-weight:700; }
+.quote-card .who span { display:block; font-weight:500; color:var(--muted); font-size:.9rem; }
+
+/* Contact close — brand black box, orange action (overrides the package pages' blue/yellow box) */
+#contact .cta-box { background:var(--dark); margin-top:8px; }
+#contact .cta-box::before { display:none; }
+#contact .cta-box .btn-large { background:var(--accent); color:#fff; box-shadow:0 8px 24px rgba(232,89,12,0.35); }
+#contact .cta-box .btn-large:hover { background:var(--accent-dark); }
+#contact .cta-box .btn-ghost2 { display:inline-block; padding:16px 36px; border-radius:10px; background:transparent; color:#fff; border:2px solid rgba(255,255,255,0.35); text-decoration:none; font-weight:700; font-size:1.1rem; margin-left:12px; transition:border-color .2s, color .2s, transform .15s; }
+#contact .cta-box .btn-ghost2:hover { border-color:var(--accent); color:var(--accent); transform:translateY(-2px); }
+.cta-btn-wrap { margin:20px 0 0; }
+
+/* Responsive */
+@media (max-width:1080px) {
+  .pf-stats .container { grid-template-columns:repeat(3,1fr); }
+}
+@media (max-width:720px) {
+  .pf-hero { padding:122px 0 58px; }
+  .pf-stats .container { grid-template-columns:1fr 1fr; gap:24px 20px; padding-top:34px; padding-bottom:34px; }
+  .pf-stat:last-child { grid-column:1 / -1; }
+  .case-head img.badge-img { width:88px; height:88px; }
+  .strip-card { flex-basis:192px; }
+  .strip-card.wide-card { flex-basis:320px; }
+  .strip-card.sq-card { flex-basis:240px; }
+  .strip-card img, .strip-card.wide-card img { height:240px; }
+  .vid-grid { grid-template-columns:minmax(0,320px); }
+  .tour-frame { aspect-ratio:4/5; }
+  #contact .cta-box .btn-ghost2 { margin-left:0; margin-top:12px; }
+}
+@media (max-width:560px) {
+  .pf-hero .hero-ctas { flex-direction:column; }
+  .pf-hero .hero-ctas .btn { text-align:center; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior:auto; }
+  * { transition:none !important; }
+}
+</style>
+</head>
+<body>
+<header class="site-header" id="site-header"><div class="container header-inner">
+<a href="index.html" class="logo">Launchpoint<span> Media</span></a>
+<nav class="main-nav" id="main-nav">
+<a href="#walkthrough">3D Walkthrough</a><a href="#websites">Websites</a><a href="#revamps">Revamps</a><a href="#marketing">Marketing</a><a href="#storefronts">Storefronts</a><a href="#contact">Contact</a>
+</nav>
+<button class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
+<span></span><span></span><span></span>
+</button>
+</div></header>
+<main>
+
+<!-- HERO -->
+<section class="pf-hero">
+  <div class="container">
+    <img class="mark" src="portfolio-mark.png" alt="Launchpoint Media logo">
+    <p class="hero-eyebrow">Zach Sykes — Design &amp; Marketing Portfolio</p>
+    <h1>I design websites, run the marketing,<br><span class="accent">and build in 3D.</span></h1>
+    <p class="lede">I'm Zach Sykes, a designer and marketer based in Brown County, Indiana. I hold a Bachelor of Science in Informatics from Indiana University, and I spent six years as a draftsman at Huntington Ingalls Industries — promoted to Drafter II and a Certified SOLIDWORKS Associate — before moving into design and marketing full-time. Today I direct creative for AirFeet Recovery and run Launchpoint Media, my studio for small-business websites and marketing. Everything below is my work.</p>
+    <div class="hero-ctas">
+      <a href="#walkthrough" class="btn btn-primary">See the Work</a>
+      <a href="#contact" class="btn btn-ghost">Contact Me</a>
+    </div>
+  </div>
+</section>
+
+<!-- STAT BAND -->
+<section class="pf-stats">
+  <div class="container">
+    <div class="pf-stat"><div class="num">250,000</div><div class="lbl">Facebook views in 90 days for AirFeet Recovery — from a standing start</div></div>
+    <div class="pf-stat"><div class="num">0 &rarr; 90</div><div class="lbl">Pairs sold online in the same 90 days, growing month over month</div></div>
+    <div class="pf-stat"><div class="num">3.1&times; ROAS</div><div class="lbl">Documented ad test I ran: $150.37 in spend returned $471.97 in sales</div></div>
+    <div class="pf-stat"><div class="num">35+</div><div class="lbl">Videos I produced in 90 days — product, seasonal, testimonial, game-day</div></div>
+    <div class="pf-stat"><div class="num">530</div><div class="lbl">SKUs across 18 product lines in the storefront I designed and built</div></div>
+  </div>
+</section>
+
+<!-- ABOUT / SKILLS -->
+<section class="section" id="skills">
+  <div class="container">
+    <p class="section-eyebrow">About &amp; Skills</p>
+    <h2>One person, the whole pipeline</h2>
+    <p class="section-lead">My background is unusual: six years of engineering drafting taught me to think in 3D and sweat the details, and my informatics degree plus studio work covers the rest — design, build, film, advertise, measure. I don't hand pieces off; I carry a project from first sketch to shipped result.</p>
+    <div class="cards">
+      <article class="card"><h3>Web &amp; UX Design</h3><p>Full websites and online stores designed and built end to end — structure, layout, and the small interactions that make a site feel finished.</p></article>
+      <article class="card"><h3>Graphic Design &amp; Branding</h3><p>Logos, brand packages, ad creative, posters, and print-ready files — one consistent visual standard across everything a business puts out.</p></article>
+      <article class="card"><h3>Video Production</h3><p>Product films, testimonial videos, and social reels — scripted, voiced, shot, and edited in-house, 35+ of them in a single quarter.</p></article>
+      <article class="card"><h3>Meta Advertising</h3><p>Facebook and Instagram campaigns for sales and traffic, checked against actual orders and revenue — not just dashboard numbers.</p></article>
+      <article class="card"><h3>Shopify &amp; E-Commerce</h3><p>Storefront builds and redesigns, catalog and discount systems, shipping structures, and fulfillment-warehouse integration.</p></article>
+      <article class="card"><h3>3D &amp; CAD</h3><p>Certified SOLIDWORKS Associate with six years of professional drafting — floor plans, spatial design, and interactive 3D walkthroughs.</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURED: 3D WALKTHROUGH -->
+<section class="section tour-feature" id="walkthrough">
+  <div class="container">
+    <p class="section-eyebrow">Featured — Interactive 3D</p>
+    <h2>M30 Collective: a 3D walkthrough for homes that don't exist yet</h2>
+    <p class="section-lead">M30 Collective and its Queue 32 residences are a new apartment and retail development on the Monon Trail in Indianapolis. The leasing problem: nobody can tour a home that hasn't been built. I built an interactive 3D walkthrough that lets a prospect stand inside every unit from their phone — try it right here, it's live:</p>
+    <div class="tour-frame">
+      <iframe src="https://mylaunchpointmedia.com/m30-tour-v2/" title="M30 Collective interactive 3D walkthrough" loading="lazy" allowfullscreen></iframe>
+    </div>
+    <p class="tour-note">The live tour, embedded — tap a room name to move through the unit. If it doesn't load here, use the full-screen button below.</p>
+    <ul>
+      <li><strong>14 panoramic stops</strong> built from the architect's Twinmotion renders, with tap-to-move floor hotspots that always name the next room.</li>
+      <li><strong>Live floor-plan card</strong> with a facing cone that tracks where you're standing and which way you're looking as you move.</li>
+      <li><strong>One-second crossfades</strong> between rooms and every panorama preloaded — no new tabs, no waiting, modeled on the seamless flow of national homebuilder tours.</li>
+      <li><strong>Version 2 was a ground-up polish pass</strong> after client feedback — bigger tap targets, frosted-glass controls, and a cleaner color scheme.</li>
+      <li><strong>This is where my drafting years show up:</strong> reading floor plans, thinking in three dimensions, and caring whether a doorway lands where the plan says it should.</li>
+    </ul>
+    <div class="link-buttons">
+      <a href="https://mylaunchpointmedia.com/m30-tour-v2/" target="_blank" rel="noopener">Open the Full Tour</a>
+      <a href="m30.html" class="alt">M30 Showcase Site</a>
+      <a href="queue.html" class="alt">Queue 32</a>
+    </div>
+  </div>
+</section>
+
+<!-- WEBSITE DESIGNS -->
+<section class="section case" id="websites">
+  <div class="container">
+    <p class="section-eyebrow">Category — Website Designs</p>
+    <div class="case-head">
+      <img class="badge-img" src="portfolio-m30-logo-web.png" alt="M30 Collective logo">
+      <div>
+        <h2>Websites I designed &amp; built</h2>
+        <p class="role">Showcase sites, studio sites, business presence</p>
+      </div>
+    </div>
+    <p class="section-lead">Every site below is my design and my build — layout, copy structure, imagery, and launch.</p>
+    <ul>
+      <li><strong>M30 Collective &amp; Queue 32 (Indianapolis):</strong> showcase websites for the development and its residences — floor plans, unit details, and pricing presentation, plus the 3D walkthrough featured above and matching print pieces.</li>
+      <li><strong>Launchpoint Media:</strong> my own studio's site — the one this page lives on — designed and built end to end, including the work galleries and preview pages.</li>
+      <li><strong>Mader Excavation &amp; Well Services (Spencer, Indiana):</strong> a full online presence for a family excavation company — logo and brand package, Facebook page launch, and a Google Business service-area listing spanning eight counties (Owen, Putnam, Clay, Greene, Monroe, Morgan, Hendricks, and Brown).</li>
+    </ul>
+    <div class="scroll-strip">
+      <figure class="strip-card wide-card"><img src="images/m30-hero-poster.jpg" alt="M30 development" loading="lazy"><figcaption>M30 — the development</figcaption></figure>
+      <figure class="strip-card wide-card"><img src="images/m30/foundation.jpg" alt="M30 construction" loading="lazy"><figcaption>M30 — on site, under construction</figcaption></figure>
+      <figure class="strip-card wide-card"><img src="images/m30/dji-0384.jpg" alt="M30 aerial view" loading="lazy"><figcaption>M30 — aerial, the Monon Trail corridor</figcaption></figure>
+      <figure class="strip-card wide-card"><img src="portfolio-mader-cover-web.jpg" alt="Mader Excavation Facebook cover" loading="lazy"><figcaption>Mader — Facebook cover from the brand package</figcaption></figure>
+    </div>
+    <div class="vid-grid">
+      <div class="vid-card"><video controls preload="metadata" poster="portfolio-mader-testimonial-poster.jpg" src="portfolio-mader-testimonial.mp4" aria-label="Mader Excavation customer testimonial video"></video><p><strong>Mader testimonial video</strong> — I produced this 55-second film from the owner's own Facebook review.</p></div>
+    </div>
+    <div class="link-buttons">
+      <a href="m30.html">M30 Showcase</a>
+      <a href="queue.html" class="alt">Queue 32</a>
+      <a href="index.html" class="alt">Launchpoint Media Home</a>
+      <a href="work-websites.html" class="alt">More Website Work</a>
+    </div>
+  </div>
+</section>
+
+<!-- WEBSITE REVAMPS -->
+<section class="section section-alt case" id="revamps">
+  <div class="container">
+    <p class="section-eyebrow">Category — Website Revamps</p>
+    <div class="case-head">
+      <img class="badge-img badge-dark" src="airfeet-logo-header.png" alt="AirFeet Recovery logo">
+      <div>
+        <h2>AirFeet Recovery: the redesign</h2>
+        <p class="role">E-commerce redesign &amp; Shopify theme build</p>
+      </div>
+    </div>
+    <p class="section-lead">In fall 2026 I redesigned airfeetrecovery.com end to end. The goal: keep what customers recognized, and rebuild everything underneath it to sell like a modern recovery brand.</p>
+    <ul>
+      <li><strong>New brand system:</strong> a navy-and-lime palette and the real logo graphic carried consistently through header, buttons, and page templates.</li>
+      <li><strong>Multi-page restructure:</strong> the old single-page layout became a shopping-led landing page with its own pages for collections, technology, gallery, reviews, and partners.</li>
+      <li><strong>Per-school collection pages:</strong> a repeatable template for all 18 licensed lines — hero, a "Two Pairs" showcase of the team's slides and thongs, full size run, and add-to-bag.</li>
+      <li><strong>Interactive touches:</strong> a scrolling schools ticker, per-team fight-song players on collection pages, and a store anthem player in the hero.</li>
+      <li><strong>Built to ship:</strong> I wrote the full theme-port spec mapping the design into a GitHub-connected Shopify theme — sections, templates, and asset inventory — so the design could be implemented without drifting from the mockup.</li>
+    </ul>
+    <h3 class="gallery-title">The redesigned storefront, live today</h3>
+    <p class="gallery-sub">Screenshots of the current airfeetrecovery.com — the redesign as customers see it.</p>
+    <div class="scroll-strip">
+      <figure class="strip-card wide-card"><img src="jobs-store-home.webp" alt="AirFeet Recovery redesigned homepage — hero and featured product" loading="lazy"><figcaption>Homepage — hero &amp; featured product</figcaption></figure>
+      <figure class="strip-card wide-card"><img src="jobs-store-collection.webp" alt="AirFeet Recovery Shop by School collection page" loading="lazy"><figcaption>Shop by School — collection page</figcaption></figure>
+      <figure class="strip-card wide-card"><img src="jobs-store-product.webp" alt="AirFeet Recovery product page" loading="lazy"><figcaption>Product page — details &amp; lifestyle</figcaption></figure>
+      <figure class="strip-card wide-card"><img src="jobs-store-home-bottom.webp" alt="AirFeet Recovery homepage — styles and footer" loading="lazy"><figcaption>Homepage — styles &amp; footer</figcaption></figure>
+    </div>
+    <div class="link-buttons">
+      <a href="https://airfeetrecovery.com" target="_blank" rel="noopener">Visit airfeetrecovery.com</a>
+      <a href="work-websites.html" class="alt">Store Screenshots &amp; Checkout</a>
+    </div>
+  </div>
+</section>
+
+<!-- MARKETING -->
+<section class="section case" id="marketing">
+  <div class="container">
+    <p class="section-eyebrow">Category — Marketing</p>
+    <div class="case-head">
+      <img class="badge-img badge-dark" src="airfeet-logo-header.png" alt="AirFeet Recovery logo">
+      <div>
+        <h2>AirFeet Recovery: marketing I ran</h2>
+        <p class="role">Creative direction — ads, social, video, campaigns</p>
+      </div>
+    </div>
+    <p class="section-lead">As creative director for AirFeet Recovery, I took the brand from an empty Shopify account to a running business in 90 days — and ran its marketing daily: four social channels, a CRM, paid ads, and a wholesale channel.</p>
+    <ul>
+      <li><strong>Social, run daily:</strong> 250,000 Facebook views and 180,000 unique viewers in 90 days; my top organic reel hit 16,731 views and outperformed the paid ads.</li>
+      <li><strong>Paid ads, verified against orders:</strong> a documented Shopify Autopilot test turned $150.37 of spend into $471.97 of sales (3.1&times; ROAS, $37.59 cost per order). A December traffic campaign I built delivered landing-page views at $0.14 each on its first day.</li>
+      <li><strong>Creative production:</strong> 35+ videos in 90 days — fight-song films, announcer-voiced collection videos, a Christmas campaign series — plus seasonal homepage takeovers for Black Friday, Christmas, Rivalry Week, and Bowl Season.</li>
+      <li><strong>Channels beyond retail:</strong> a wholesale (B2B) storefront, affiliate placements in 3 Indianapolis pickleball clubs, and an ambassador program built from scratch.</li>
+    </ul>
+    <div class="vid-grid">
+      <div class="vid-card"><video controls preload="metadata" poster="portfolio-airfeet-sdr-v6-poster.jpg" src="portfolio-airfeet-sdr-v6.mp4" aria-label="AirFeet Recovery product film"></video><p><strong>Product film</strong> — the three-element construction story, voiced and edited in-house.</p></div>
+      <div class="vid-card"><video controls preload="metadata" poster="portfolio-airfeet-lineup-poster.jpg" src="portfolio-airfeet-lineup-reel.mp4" aria-label="AirFeet Recovery lineup reel — all 18 licensed lines"></video><p><strong>Lineup reel</strong> — all 18 licensed lines in one top-down pass; now running as a paid traffic campaign.</p></div>
+    </div>
+    <h3 class="gallery-title">Ad creative &amp; seasonal campaigns</h3>
+    <p class="gallery-sub">Swipe through a sample — brand ads, the full lineup, and game-day creative.</p>
+    <div class="scroll-strip">
+      <figure class="strip-card"><img src="airfeet-stack-brand-ad-4x5.png" alt="AirFeet brand ad" loading="lazy"><figcaption>Brand ad — the stack</figcaption></figure>
+      <figure class="strip-card"><img src="airfeet-lineup-poster-4x5-v2.png" alt="AirFeet full lineup poster" loading="lazy"><figcaption>The full 18-line lineup</figcaption></figure>
+      <figure class="strip-card wide-card"><img src="hm-carousel-indiana-v4.jpg" alt="Indiana carousel ad" loading="lazy"><figcaption>Per-team carousel ads</figcaption></figure>
+      <figure class="strip-card"><img src="indiana-purdue-poster-fb-4x5.png" alt="Indiana vs Purdue matchup poster" loading="lazy"><figcaption>Game-day matchup posters</figcaption></figure>
+    </div>
+    <div class="link-buttons">
+      <a href="work-ads.html">Ad Campaigns</a>
+      <a href="work-videos.html" class="alt">Videos</a>
+      <a href="work-carousels.html" class="alt">Carousels</a>
+    </div>
+  </div>
+</section>
+
+<!-- STOREFRONT DESIGNS -->
+<section class="section section-alt case" id="storefronts">
+  <div class="container">
+    <p class="section-eyebrow">Category — Storefront Designs</p>
+    <div class="case-head">
+      <img class="badge-img badge-dark" src="airfeet-logo-header.png" alt="AirFeet Recovery logo">
+      <div>
+        <h2>Storefronts that sell</h2>
+        <p class="role">Shopify storefront &amp; physical storefront design</p>
+      </div>
+    </div>
+    <p class="section-lead">Storefront design is where my design and drafting sides meet — how a shop presents, how a customer moves through it, and whether the details hold up at full size.</p>
+    <ul>
+      <li><strong>AirFeet Recovery Shopify storefront:</strong> 18 licensed product lines and 530 SKUs under a branded theme, with a discount-code system and a shipping structure (free Express at $70+) I designed and maintain.</li>
+      <li><strong>Fulfillment integration:</strong> the storefront is connected to a third-party warehouse in Indianapolis — 33,826 pairs of inventory allocated and verified, with a returns process built end to end.</li>
+      <li><strong>Seasonal takeovers:</strong> the storefront re-skins for the moments that sell — Black Friday, Christmas, Rivalry Week, Bowl Season.</li>
+      <li><strong>Root and Ripple — Hoose Hill Farm (Washington, Indiana):</strong> my very first client. For Christina Van-Hoose's yoga and gift shop I produced a ten-design package — shirt graphics, a window decal, and storefront artwork. The finished decal is on her storefront below.</li>
+    </ul>
+    <h3 class="gallery-title">Seasonal storefront takeovers</h3>
+    <p class="gallery-sub">The AirFeet storefront in its Black Friday and Christmas dress.</p>
+    <div class="scroll-strip">
+      <figure class="strip-card wide-card"><img src="black-friday-desktop.png" alt="AirFeet Black Friday homepage" loading="lazy"><figcaption>Black Friday homepage takeover</figcaption></figure>
+      <figure class="strip-card wide-card"><img src="christmas-santa-desktop.png" alt="AirFeet Christmas homepage" loading="lazy"><figcaption>Christmas homepage takeover</figcaption></figure>
+      <figure class="strip-card wide-card"><img src="portfolio-rr-storefront.jpg" alt="Root and Ripple storefront with the finished decal" loading="lazy"><figcaption>Root and Ripple — the finished decal, up on the storefront</figcaption></figure>
+      <figure class="strip-card sq-card"><img src="images/hometown-farm-ad.webp" alt="Root and Ripple design sample" loading="lazy"><figcaption>Root and Ripple — from the design package</figcaption></figure>
+    </div>
+    <div class="quote-card" style="margin-top:22px;">
+      <blockquote>&ldquo;Working with Zack was an absolute pleasure! He genuinely invested his time, talent, and creative energy into ensuring that the final images beautifully reflected my vision&hellip; What truly sets Zack apart is not only the quality of his work, but the heart he puts into it&hellip; I wholeheartedly recommend Zack to anyone seeking exceptional imagery, meaningful collaboration, and someone who is just as invested in bringing your dreams to life as you are!&rdquo;</blockquote>
+      <p class="who">Christina Van-Hoose<span>Root and Ripple, Hoose Hill Farm — my first client</span></p>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="section case" id="contact">
+  <div class="container">
+    <p class="section-eyebrow">Contact</p>
+    <h2>I'm looking for my next role</h2>
+    <p class="section-lead">I'm pursuing design and marketing roles — web and UX design, graphic design, marketing, and e-commerce — and I'm at my best where design, marketing, and 3D meet, like the walkthrough at the top of this page. If my work looks like a fit for your team, I'd love to talk.</p>
+    <div class="cta-box">
+      <h2>Let's talk</h2>
+      <p>The fastest way to reach me is email. My résumé is available on request — ask and I'll send it right over.</p>
+      <p class="cta-btn-wrap"><a class="btn btn-primary btn-large" href="mailto:zachsykesdesigns@gmail.com?subject=Design%20%2F%20Marketing%20Role%20—%20Zach%20Sykes">Email Me</a><a class="btn-ghost2" href="mailto:zachsykesdesigns@gmail.com?subject=R%C3%A9sum%C3%A9%20Request%20—%20Zach%20Sykes">Request My Résumé</a></p>
+    </div>
+  </div>
+</section>
+
+</main>
+<footer class="site-footer"><div class="container footer-inner">
+<p>&copy; 2026 Zach Sykes. Portfolio hosted by Launchpoint Media.</p>
+<p><a href="mailto:zachsykesdesigns@gmail.com">zachsykesdesigns@gmail.com</a></p>
+</div></footer>
+<script src="script.js?v=16"></script>
+</body>
+</html>
