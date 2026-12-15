@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>M30 — The Flats | Virtual Walkthrough</title>
+<link rel="stylesheet" href="../m30-tour/pannellum.css">
+<style>
+  :root { --amber:#f6b25f; --ink:#191a17; }
+  * { box-sizing:border-box; }
+  html, body { height:100%; }
+  body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+         background:#0c0c0e; color:#fff; height:100vh; height:100dvh; overflow:hidden; }
+  .glass { background:rgba(12,12,14,.52); -webkit-backdrop-filter: blur(16px) saturate(1.35);
+           backdrop-filter: blur(16px) saturate(1.35);
+           border:1px solid rgba(255,255,255,.16); border-radius:16px;
+           box-shadow:0 10px 34px rgba(0,0,0,.38); }
+  .stage { position:fixed; inset:0; }
+  #panorama { width:100%; height:100%; }
+  .pnlm-about-msg, .pnlm-load-box { display:none !important; }
+
+  /* Top floating bar */
+  #topbar { position:absolute; top:14px; left:14px; right:14px; z-index:20;
+            display:flex; justify-content:space-between; align-items:flex-start;
+            pointer-events:none; gap:10px; }
+  #topbar > * { pointer-events:auto; }
+  #brandChip { display:flex; align-items:center; gap:10px; padding:9px 14px; border-radius:999px; }
+  #brandChip .brand { font-weight:800; letter-spacing:.06em; font-size:14px; white-space:nowrap; }
+  #brandChip .brand span { color:var(--amber); }
+  #brandChip .div { width:1px; height:16px; background:rgba(255,255,255,.25); }
+  #brandChip .room { font-size:13px; opacity:.92; white-space:nowrap; }
+  #topBtns { display:flex; gap:8px; align-items:center; }
+  .tbtn { height:40px; min-width:40px; padding:0 10px; border-radius:999px; color:#fff;
+          font-size:15px; font-weight:600; cursor:pointer; display:flex; align-items:center;
+          justify-content:center; gap:6px; }
+  .tbtn:hover { border-color:var(--amber); }
+  #walkBtn { font-size:13px; padding:0 14px; }
+  #walkBtn.on { background:var(--amber); color:var(--ink); border-color:var(--amber); }
+
+  /* Hint toast */
+  #toast { position:absolute; top:68px; left:50%; transform:translateX(-50%); z-index:19;
+           padding:8px 16px; border-radius:999px; font-size:12.5px; white-space:nowrap;
+           opacity:1; transition:opacity .8s; pointer-events:none; max-width:94vw;
+           overflow:hidden; text-overflow:ellipsis; }
+  #toast.gone { opacity:0; }
+
+  /* Floor-plan minimap, bottom-left glass card (Giraffe360-style) */
+  #minimap { position:absolute; left:14px; bottom:92px; z-index:15; width:196px; padding:10px 10px 8px; }
+  #minimap .mm-head { display:flex; align-items:flex-start; justify-content:space-between; margin-bottom:6px; }
+  #minimap .mm-title { font-size:9.5px; font-weight:700; letter-spacing:.14em; opacity:.75; }
+  #minimap .mm-room { font-size:13px; font-weight:700; margin-top:1px; }
+  #minimap .mm-toggle { background:none; border:1px solid rgba(255,255,255,.3); color:#fff;
+    border-radius:6px; font-size:11px; line-height:1; padding:3px 7px; cursor:pointer; }
+  #minimap svg { display:block; width:100%; height:auto; border-radius:8px; }
+  #minimap .room { stroke:#38332b; stroke-width:1.3; cursor:pointer; }
+  #minimap g:hover .room { stroke:var(--amber); stroke-width:2.2; }
+  #minimap text { fill:#4c4636; font-size:7.5px; font-weight:600; letter-spacing:.07em; text-anchor:middle; pointer-events:none; }
+  #minimap .fx { stroke:#9a917c; stroke-width:.8; fill:rgba(60,50,30,.06); pointer-events:none; }
+  #minimap .swing { stroke:#a39a83; stroke-width:.7; fill:none; pointer-events:none; }
+  #minimap.collapsed { width:auto; }
+  #minimap.collapsed svg, #minimap.collapsed .mm-room { display:none; }
+  #pathlayer polyline { fill:none; stroke:rgba(25,26,23,.55); stroke-width:1.2; stroke-dasharray:3.5 2.5; opacity:.8; }
+  #pathlayer .stopdot { stroke:#1c1c1e; stroke-width:0.7; cursor:pointer; }
+  #pathlayer .stopnum { font:700 6.4px system-ui, sans-serif; text-anchor:middle; pointer-events:none; }
+  #pathlayer g:hover .stopdot { stroke:#fff; stroke-width:1.2; }
+  #mapdot .core { fill:var(--amber); stroke:#fff; stroke-width:1.6; }
+  #mapdot .pulse { fill:rgba(246,178,95,.4); animation:mpulse 1.8s ease-out infinite; }
+  @keyframes mpulse { 0% { r:5; opacity:.8; } 100% { r:12; opacity:0; } }
+  @media (max-width:640px){ #minimap { width:140px; bottom:96px; } #brandChip .room { display:none; } }
+
+  /* Bottom glass control bar */
+  #controlBar { position:absolute; left:50%; transform:translateX(-50%); bottom:14px; z-index:20;
+    display:flex; align-items:center; gap:6px; padding:7px; border-radius:999px; max-width:96vw; }
+  #controlBar button { height:46px; border-radius:999px; font-size:14px; font-weight:600;
+    cursor:pointer; padding:0 16px; border:1px solid transparent; background:transparent; color:#fff;
+    white-space:nowrap; }
+  #controlBar button:hover { border-color:rgba(255,255,255,.35); }
+  #stopInfo { text-align:center; padding:0 8px; min-width:86px; }
+  #stopName { font-weight:700; font-size:13.5px; white-space:nowrap; }
+  #stopCount { font-size:10.5px; opacity:.65; margin-top:1px; white-space:nowrap; }
+  #nextBtn { background:var(--amber) !important; color:var(--ink) !important; font-weight:800 !important;
+    box-shadow:0 4px 18px rgba(246,178,95,.35); }
+  #nextBtn:hover { background:#ffc078 !important; }
+  @media (max-width:640px){ #stopInfo { display:none; } #controlBar button { padding:0 12px; font-size:13.5px; } }
+
+  /* All-rooms sheet */
+  #roomsSheet { position:absolute; left:50%; transform:translateX(-50%); bottom:76px; z-index:30;
+    width:min(680px, 94vw); padding:14px; max-height:58vh; overflow-y:auto; }
+  #roomsSheet[hidden] { display:none; }
+  .sheetHead { display:flex; align-items:center; justify-content:space-between;
+    font-size:14.5px; font-weight:700; margin-bottom:10px; padding:0 2px; }
+  #sheetClose { background:none; border:1px solid rgba(255,255,255,.3); color:#fff; border-radius:8px;
+    width:32px; height:32px; font-size:14px; cursor:pointer; }
+  #sheetGrid { display:grid; grid-template-columns:repeat(auto-fill, minmax(132px, 1fr)); gap:7px; }
+  #sheetGrid button { background:rgba(255,255,255,.07); color:#fff; border:1px solid rgba(255,255,255,.14);
+    border-radius:11px; padding:11px 8px; font-size:13px; font-weight:600; cursor:pointer; min-height:44px; }
+  #sheetGrid button:hover { border-color:var(--amber); }
+  #sheetGrid button.active { background:var(--amber); border-color:var(--amber); color:var(--ink); }
+
+  /* Floor-oval hotspots (Giraffe360-style): big tappable markers pinned in
+     the panorama — dark oval on the floor + always-visible room label.
+     v2.1 (2026-12-04): v2.0 ovals were small, low, and hover-labeled, so on a
+     phone they hid behind the control bar / plan card and couldn't be tapped.
+     The hotspot element itself is now the full-size tap target. */
+  .pnlm-hotspot-base.hs-oval { background:none !important; border:none; cursor:pointer;
+    width:104px; height:72px; border-radius:0; }
+  .pnlm-hotspot-base.hs-oval:hover { background:none !important; }
+  .marker { position:relative; width:104px; height:72px; cursor:pointer; }
+  .marker .oval { position:absolute; left:50%; top:50%; transform:translate(-50%,-38%);
+    width:80px; height:27px; border-radius:50%;
+    background:radial-gradient(ellipse at center, rgba(8,8,10,.66) 0%, rgba(8,8,10,.42) 55%, rgba(8,8,10,0) 74%);
+    box-shadow:0 0 0 1px rgba(255,255,255,.16) inset;
+    animation:ovalpulse 2.6s ease-in-out infinite; }
+  .marker .chev { position:absolute; left:50%; top:50%; transform:translate(-50%,-56%);
+    color:#fff; font-size:16px; font-weight:700; opacity:.95; text-shadow:0 1px 4px rgba(0,0,0,.6); }
+  .marker.back .oval { width:64px; height:22px; opacity:.8; animation:none; }
+  .marker .lbl { position:absolute; bottom:calc(50% + 13px); left:50%; transform:translateX(-50%);
+    background:rgba(12,12,14,.78); -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px);
+    border:1px solid rgba(255,255,255,.22); color:#fff; border-radius:999px;
+    padding:5px 12px; font-size:12.5px; font-weight:700; white-space:nowrap;
+    box-shadow:0 4px 14px rgba(0,0,0,.35); pointer-events:none; }
+  @keyframes ovalpulse { 0%,100% { box-shadow:0 0 0 1px rgba(255,255,255,.14) inset, 0 0 0 0 rgba(246,178,95,.0); }
+    50% { box-shadow:0 0 0 1px rgba(255,255,255,.22) inset, 0 0 0 6px rgba(246,178,95,.14); } }
+</style>
+</head>
+<body>
+<div class="stage">
+  <div id="panorama" role="application" aria-label="360 degree virtual tour of The Flats at M30"></div>
+
+  <div id="topbar">
+    <div id="brandChip" class="glass">
+      <div class="brand">M30 <span>· THE FLATS</span></div>
+      <div class="div"></div>
+      <div class="room" id="brandRoom">Entry</div>
+    </div>
+    <div id="topBtns">
+      <button class="tbtn glass" id="walkBtn" type="button" aria-label="Play the guided walk">▶ Walk</button>
+      <button class="tbtn glass" id="zoomIn" type="button" aria-label="Zoom in">+</button>
+      <button class="tbtn glass" id="zoomOut" type="button" aria-label="Zoom out">−</button>
+      <button class="tbtn glass" id="fsBtn" type="button" aria-label="Toggle fullscreen">⛶</button>
+    </div>
+  </div>
+
+  <div id="toast" class="glass">Drag to look around · tap a floor marker to step into the next room · tap the floor plan to jump</div>
+
+  <div id="minimap" class="glass" aria-label="Floor plan map">
+    <div class="mm-head">
+      <div>
+        <div class="mm-title">FLOOR PLAN</div>
+        <div class="mm-room" id="mmRoom">Entry</div>
+      </div>
+      <button class="mm-toggle" id="mmToggle" aria-label="Hide or show the floor plan">–</button>
+    </div>
+    <svg viewBox="0 0 171 316" role="img" aria-label="Floor plan of the unit">
+      <polygon points="23,24 146,20 168,20 168,306 23,306" fill="#cfccc0" stroke="#3a3a3a" stroke-width="2"/>
+      <rect x="147" y="42" width="21" height="153" fill="#e0b26c"/>
+      <rect x="163" y="195" width="4" height="110" fill="#d9a05a"/>
+      <g data-jump="s04"><polygon class="room" points="24,30 118,22 118,58 99,58 99,82 24,82" fill="#a9a49a"/><text x="58" y="52" style="font-size:6.5px" fill="#3f3b34">BALCONY</text></g>
+      <g data-jump="s03"><rect class="room" x="25" y="82" width="72" height="84" fill="#cfccc0"/>
+        <rect x="28" y="100" width="10" height="44" fill="#8b887c"/><rect x="48" y="112" width="12" height="22" fill="#a09c8f"/>
+        <text x="61" y="148" fill="#44403a">LIVING</text></g>
+      <g data-jump="s05"><rect class="room" x="98" y="48" width="47" height="70" fill="#cfccc0"/>
+        <rect x="106" y="56" width="36" height="48" fill="#e6e3d8" stroke="#8b887c" stroke-width="0.6"/>
+        <rect x="136" y="60" width="6" height="17" fill="#f4f1e8"/><rect x="136" y="81" width="6" height="17" fill="#f4f1e8"/>
+        <text x="121" y="112" fill="#44403a">BED 1</text></g>
+      <g data-jump="s06"><rect class="room" x="90" y="118" width="55" height="62" fill="#c4c1b4"/>
+        <rect x="93" y="124" width="13" height="32" fill="#e6e3d8" stroke="#8b887c" stroke-width="0.6"/>
+        <rect x="93" y="158" width="20" height="20" fill="#e6e3d8" stroke="#8b887c" stroke-width="0.6"/>
+        <rect x="133" y="122" width="11" height="15" fill="#e6e3d8"/><rect x="133" y="139" width="11" height="15" fill="#e6e3d8"/>
+        <text x="118" y="127" style="font-size:6px" fill="#44403a">BATH 1</text></g>
+      <g data-jump="s07"><ellipse cx="137" cy="169" rx="5" ry="6.5" fill="#e6e3d8" stroke="#8b887c" stroke-width="0.6"/></g>
+      <text x="76" y="176" style="font-size:6px" fill="#44403a">OPEN</text>
+      <text x="110" y="200" style="font-size:5.5px" fill="#44403a">ENTRY</text>
+      <g data-jump="s08"><rect class="room" x="118" y="198" width="17" height="20" fill="#c4c1b4"/></g>
+      <g data-jump="s11"><rect class="room" x="25" y="195" width="72" height="63" fill="#cfccc0"/>
+        <rect x="25" y="198" width="13" height="58" fill="#b3b09f"/>
+        <rect x="73" y="198" width="25" height="60" fill="#ddd9cc" stroke="#8b887c" stroke-width="0.7"/>
+        <rect x="80" y="218" width="10" height="14" fill="#b3b09f"/>
+        <text x="47" y="252" fill="#44403a">KITCHEN</text></g>
+      <g data-jump="s09"><rect x="100" y="203" width="5" height="8" fill="#8b887c"/><rect x="100" y="218" width="5" height="8" fill="#8b887c"/><rect x="100" y="233" width="5" height="8" fill="#8b887c"/><rect x="100" y="248" width="5" height="8" fill="#8b887c"/>
+        <text transform="rotate(90 110 228)" x="110" y="228" style="font-size:6px" fill="#44403a">DINING</text></g>
+      <g data-jump="s10"><rect class="room" x="23" y="262" width="74" height="44" fill="#a9a49a"/><text x="60" y="286" style="font-size:6.5px" fill="#3f3b34">BALCONY</text></g>
+      <g data-jump="s13"><rect class="room" x="120" y="195" width="45" height="50" fill="#c4c1b4"/>
+        <rect x="122" y="216" width="20" height="24" fill="#e6e3d8" stroke="#8b887c" stroke-width="0.6"/>
+        <rect x="150" y="216" width="13" height="22" fill="#e6e3d8"/>
+        <text x="134" y="240" style="font-size:6px" fill="#44403a">BATH 2</text></g>
+      <g data-jump="s14"><ellipse cx="153" cy="205" rx="5" ry="6.5" fill="#e6e3d8" stroke="#8b887c" stroke-width="0.6"/></g>
+      <g data-jump="s12"><rect class="room" x="98" y="243" width="67" height="60" fill="#cfccc0"/>
+        <rect x="112" y="258" width="44" height="40" fill="#e6e3d8" stroke="#8b887c" stroke-width="0.6"/>
+        <rect x="150" y="262" width="6" height="15" fill="#f4f1e8"/><rect x="150" y="280" width="6" height="15" fill="#f4f1e8"/>
+        <rect x="100" y="273" width="15" height="13" fill="#bdb9aa"/><rect x="100" y="288" width="15" height="13" fill="#bdb9aa"/>
+        <text x="131" y="253" fill="#44403a">BED 2</text></g>
+      <g id="pathlayer"></g>
+      <g id="mapdot" transform="translate(136,188)">
+        <path id="cone" d="M0,0 L-10.5,-19 A22,22 0 0 1 10.5,-19 Z" fill="rgba(246,178,95,.45)"/>
+        <circle class="pulse" r="8"/><circle class="core" r="4.5"/>
+      </g>
+    </svg>
+  </div>
+
+  <div id="roomsSheet" class="glass" hidden>
+    <div class="sheetHead"><span>Jump to a room</span><button id="sheetClose" type="button" aria-label="Close room list">✕</button></div>
+    <div id="sheetGrid"></div>
+  </div>
+
+  <div id="controlBar" class="glass">
+    <button id="prevBtn" type="button">‹ Back</button>
+    <div id="stopInfo"><div id="stopName">Entry</div><div id="stopCount">Stop 1 of 14</div></div>
+    <button id="roomsBtn" type="button">All rooms</button>
+    <button id="nextBtn" type="button">Next ›</button>
+  </div>
+</div>
+
+<script src="../m30-tour/pannellum.js"></script>
+<script>
+/*
+  M30 Flats walkthrough v2 (2026-12-04) — Giraffe360-style interaction on
+  self-hosted Pannellum, per the Domino Indy teardown + Zach's direction:
+  sleek glass (transparent) UI, floor-oval hotspots to step room to room,
+  floor-plan minimap with a live facing cone, click-to-jump both ways,
+  crossfade scene changes with preloaded panoramas.
+  Scene data (arrival yaws, next-step yaws, per-stop dot yaws, map
+  positions, stop colors) carried over from v1 unchanged.
+  CONE_SIGN: if the minimap cone sweeps the wrong way against the pano,
+  flip this one constant.
+*/
+var CONE_SIGN = -1;
+var ORDER = ["s01","s02","s03","s04","s05","s06","s07","s08","s09","s10","s11","s12","s13","s14"];
+var SCENES = {
+  "s01": { title:"1 · Entry",            file:"../m30-tour/panoramas/stop-01.dat", yaw:20,  hsYaw:22 },
+  "s02": { title:"2 · Open Plan",        file:"../m30-tour/panoramas/stop-02.dat", yaw:30,  hsYaw:36 },
+  "s03": { title:"3 · Living Room",      file:"../m30-tour/panoramas/stop-03.dat", yaw:-20, hsYaw:169 },
+  "s04": { title:"4 · Living Balcony",   file:"../m30-tour/panoramas/stop-04.dat", yaw:72,  hsYaw:-14 },
+  "s05": { title:"5 · Bedroom 1",        file:"../m30-tour/panoramas/stop-05.dat", yaw:-18, hsYaw:72 },
+  "s06": { title:"6 · Bathroom 1",       file:"../m30-tour/panoramas/stop-06.dat", yaw:30,  hsYaw:22 },
+  "s07": { title:"7 · Water Closet",     file:"../m30-tour/panoramas/stop-07.dat", yaw:25,  hsYaw:29 },
+  "s08": { title:"8 · Kitchen & Laundry", file:"../m30-tour/panoramas/stop-08.dat", yaw:45, hsYaw:29 },
+  "s09": { title:"9 · Dining",           file:"../m30-tour/panoramas/stop-09.dat", yaw:10,  hsYaw:11 },
+  "s10": { title:"10 · Balcony",         file:"../m30-tour/panoramas/stop-10.dat", yaw:120, hsYaw:-5 },
+  "s11": { title:"11 · Kitchen",         file:"../m30-tour/panoramas/stop-11.dat", yaw:-65, hsYaw:5 },
+  "s12": { title:"12 · Bedroom 2",       file:"../m30-tour/panoramas/stop-12.dat", yaw:-79, hsYaw:124 },
+  "s13": { title:"13 · Bathroom 2",      file:"../m30-tour/panoramas/stop-13.dat", yaw:10,  hsYaw:22 },
+  "s14": { title:"14 · Water Closet",    file:"../m30-tour/panoramas/stop-14.dat", yaw:20,  hsYaw:29 }
+};
+var POS = { s01:[136,188], s02:[95,183], s03:[61,124], s04:[70,54],
+            s05:[122,84], s06:[100,141], s07:[137,169], s08:[126,208],
+            s09:[102,246], s10:[60,284], s11:[50,224], s12:[128,272],
+            s13:[140,228], s14:[153,205] };
+var COLORS = { s01:["#E6194B","#fff"], s02:["#4363D8","#fff"], s03:["#3CB44B","#fff"],
+  s04:["#F58231","#fff"], s05:["#911EB4","#fff"], s06:["#FFC107","#111"], s07:["#00BCD4","#111"],
+  s08:["#F032E6","#fff"], s09:["#8BC34A","#111"], s10:["#FF7043","#fff"], s11:["#5C6BC0","#fff"],
+  s12:["#26A69A","#fff"], s13:["#AB47BC","#fff"], s14:["#EF5350","#fff"] };
+var DOTS = {"s01": [{"t": "s02", "yaw": 22}, {"t": "s03", "yaw": -12}, {"t": "s04", "yaw": -35}, {"t": "s05", "yaw": -53}, {"t": "s06", "yaw": -24}, {"t": "s07", "yaw": -64}, {"t": "s08", "yaw": 92}, {"t": "s09", "yaw": 89}, {"t": "s10", "yaw": 81}, {"t": "s11", "yaw": 52}, {"t": "s12", "yaw": 114}, {"t": "s13", "yaw": 125}, {"t": "s14", "yaw": 164}], "s02": [{"t": "s01", "yaw": -91}, {"t": "s03", "yaw": 36}, {"t": "s04", "yaw": 17}, {"t": "s05", "yaw": -9}, {"t": "s06", "yaw": -1}, {"t": "s07", "yaw": -66}, {"t": "s08", "yaw": -123}, {"t": "s09", "yaw": -168}, {"t": "s10", "yaw": 167}, {"t": "s11", "yaw": 138}, {"t": "s12", "yaw": -154}, {"t": "s13", "yaw": -129}, {"t": "s14", "yaw": -105}], "s03": [{"t": "s01", "yaw": 46}, {"t": "s02", "yaw": 26}, {"t": "s04", "yaw": 169}, {"t": "s05", "yaw": 120}, {"t": "s06", "yaw": 63}, {"t": "s07", "yaw": 56}, {"t": "s08", "yaw": 34}, {"t": "s09", "yaw": 15}, {"t": "s10", "yaw": -4}, {"t": "s11", "yaw": -10}, {"t": "s12", "yaw": 21}, {"t": "s13", "yaw": 34}, {"t": "s14", "yaw": 45}], "s04": [{"t": "s01", "yaw": -48}, {"t": "s02", "yaw": -63}, {"t": "s03", "yaw": -81}, {"t": "s05", "yaw": -14}, {"t": "s06", "yaw": -55}, {"t": "s07", "yaw": -44}, {"t": "s08", "yaw": -54}, {"t": "s09", "yaw": -65}, {"t": "s10", "yaw": -77}, {"t": "s11", "yaw": -81}, {"t": "s12", "yaw": -59}, {"t": "s13", "yaw": -52}, {"t": "s14", "yaw": -45}], "s05": [{"t": "s01", "yaw": 101}, {"t": "s02", "yaw": 78}, {"t": "s03", "yaw": 36}, {"t": "s04", "yaw": -27}, {"t": "s06", "yaw": 72}, {"t": "s07", "yaw": 103}, {"t": "s08", "yaw": 95}, {"t": "s09", "yaw": 86}, {"t": "s10", "yaw": 76}, {"t": "s11", "yaw": 66}, {"t": "s12", "yaw": 95}, {"t": "s13", "yaw": 100}, {"t": "s14", "yaw": 107}], "s06": [{"t": "s01", "yaw": 7}, {"t": "s02", "yaw": -38}, {"t": "s03", "yaw": -144}, {"t": "s04", "yaw": 168}, {"t": "s05", "yaw": 128}, {"t": "s07", "yaw": 22}, {"t": "s08", "yaw": -10}, {"t": "s09", "yaw": -30}, {"t": "s10", "yaw": -47}, {"t": "s11", "yaw": -62}, {"t": "s12", "yaw": -19}, {"t": "s13", "yaw": -6}, {"t": "s14", "yaw": 9}], "s07": [{"t": "s01", "yaw": 42}, {"t": "s02", "yaw": -27}, {"t": "s03", "yaw": -76}, {"t": "s04", "yaw": -105}, {"t": "s05", "yaw": -125}, {"t": "s06", "yaw": -82}, {"t": "s08", "yaw": 29}, {"t": "s09", "yaw": 20}, {"t": "s10", "yaw": 11}, {"t": "s11", "yaw": -13}, {"t": "s12", "yaw": 40}, {"t": "s13", "yaw": 48}, {"t": "s14", "yaw": 69}], "s08": [{"t": "s01", "yaw": -145}, {"t": "s02", "yaw": -68}, {"t": "s03", "yaw": -81}, {"t": "s04", "yaw": -99}, {"t": "s05", "yaw": -117}, {"t": "s06", "yaw": -98}, {"t": "s07", "yaw": -134}, {"t": "s09", "yaw": 29}, {"t": "s10", "yaw": 20}, {"t": "s11", "yaw": -17}, {"t": "s12", "yaw": 63}, {"t": "s13", "yaw": 96}, {"t": "s14", "yaw": 158}], "s09": [{"t": "s01", "yaw": -152}, {"t": "s02", "yaw": -115}, {"t": "s03", "yaw": -103}, {"t": "s04", "yaw": -112}, {"t": "s05", "yaw": -128}, {"t": "s06", "yaw": -120}, {"t": "s07", "yaw": -146}, {"t": "s08", "yaw": -153}, {"t": "s10", "yaw": 11}, {"t": "s11", "yaw": -54}, {"t": "s12", "yaw": 104}, {"t": "s13", "yaw": 174}, {"t": "s14", "yaw": -172}], "s10": [{"t": "s01", "yaw": -53}, {"t": "s02", "yaw": -34}, {"t": "s03", "yaw": -15}, {"t": "s04", "yaw": -17}, {"t": "s05", "yaw": -32}, {"t": "s06", "yaw": -30}, {"t": "s07", "yaw": -48}, {"t": "s08", "yaw": -55}, {"t": "s09", "yaw": -62}, {"t": "s11", "yaw": -5}, {"t": "s12", "yaw": -94}, {"t": "s13", "yaw": -69}, {"t": "s14", "yaw": -64}], "s11": [{"t": "s01", "yaw": 59}, {"t": "s02", "yaw": 79}, {"t": "s03", "yaw": 120}, {"t": "s04", "yaw": 120}, {"t": "s05", "yaw": 99}, {"t": "s06", "yaw": 96}, {"t": "s07", "yaw": 69}, {"t": "s08", "yaw": 48}, {"t": "s09", "yaw": 14}, {"t": "s10", "yaw": -44}, {"t": "s12", "yaw": 5}, {"t": "s13", "yaw": 34}, {"t": "s14", "yaw": 47}], "s12": [{"t": "s01", "yaw": 134}, {"t": "s02", "yaw": 160}, {"t": "s03", "yaw": 164}, {"t": "s04", "yaw": 154}, {"t": "s05", "yaw": 141}, {"t": "s06", "yaw": 151}, {"t": "s07", "yaw": 134}, {"t": "s08", "yaw": 141}, {"t": "s09", "yaw": -176}, {"t": "s10", "yaw": -121}, {"t": "s11", "yaw": -162}, {"t": "s13", "yaw": 124}, {"t": "s14", "yaw": 119}], "s13": [{"t": "s01", "yaw": 57}, {"t": "s02", "yaw": 96}, {"t": "s03", "yaw": 89}, {"t": "s04", "yaw": 73}, {"t": "s05", "yaw": 59}, {"t": "s06", "yaw": 76}, {"t": "s07", "yaw": 54}, {"t": "s08", "yaw": 86}, {"t": "s09", "yaw": 167}, {"t": "s10", "yaw": 176}, {"t": "s11", "yaw": 139}, {"t": "s12", "yaw": -144}, {"t": "s14", "yaw": 22}], "s14": [{"t": "s01", "yaw": 29}, {"t": "s02", "yaw": 53}, {"t": "s03", "yaw": 33}, {"t": "s04", "yaw": 13}, {"t": "s05", "yaw": -2}, {"t": "s06", "yaw": 24}, {"t": "s07", "yaw": 8}, {"t": "s08", "yaw": 80}, {"t": "s09", "yaw": 113}, {"t": "s10", "yaw": 114}, {"t": "s11", "yaw": 84}, {"t": "s12", "yaw": 144}, {"t": "s13", "yaw": 135}]};
+
+function nextIdOf(id){ var i = ORDER.indexOf(id); return ORDER[(i + 1) % ORDER.length]; }
+function prevIdOf(id){ var i = ORDER.indexOf(id); return ORDER[(i - 1 + ORDER.length) % ORDER.length]; }
+function shortName(id){ return SCENES[id].title.replace(/^\d+ · /, ""); }
+function dotYaw(from, to){
+  var list = DOTS[from] || [];
+  for (var i = 0; i < list.length; i++) if (list[i].t === to) return list[i].yaw;
+  return 0;
+}
+function makeOval(div, args){
+  var m = document.createElement("div");
+  m.className = "marker" + (args.back ? " back" : "");
+  var lbl = document.createElement("span");
+  lbl.className = "lbl";
+  lbl.textContent = (args.back ? "‹ " : "") + args.label + (args.back ? "" : " ›");
+  var o = document.createElement("span");
+  o.className = "oval";
+  var chev = document.createElement("span");
+  chev.className = "chev";
+  chev.textContent = args.back ? "‹" : "›";
+  o.appendChild(chev);
+  m.appendChild(lbl); m.appendChild(o);
+  div.appendChild(m);
+}
+
+var scenesConfig = {};
+ORDER.forEach(function(id){
+  var s = SCENES[id], nx = nextIdOf(id), pv = prevIdOf(id);
+  scenesConfig[id] = { title: s.title, type:"equirectangular", panorama: s.file,
+    yaw: s.yaw, pitch: 0, hfov: 100,
+    hotSpots: [
+      { pitch:-11, yaw: s.hsYaw, type:"scene", sceneId: nx, cssClass:"hs-oval",
+        createTooltipFunc: makeOval, createTooltipArgs:{ label: shortName(nx), back:false } },
+      { pitch:-11, yaw: dotYaw(id, pv), type:"scene", sceneId: pv, cssClass:"hs-oval",
+        createTooltipFunc: makeOval, createTooltipArgs:{ label: shortName(pv), back:true } }
+    ] };
+});
+
+var viewer = pannellum.viewer("panorama", {
+  "default": { "firstScene":"s01", "sceneFadeDuration": 1000, "autoLoad": true,
+               "compass": false, "showZoomCtrl": false, "showFullscreenCtrl": false },
+  "scenes": scenesConfig
+});
+
+/* Preload every panorama once the first scene is up, so steps feel seamless. */
+var preloaded = false;
+function preloadAll(){
+  if (preloaded) return; preloaded = true;
+  ORDER.forEach(function(id, i){
+    setTimeout(function(){ var im = new Image(); im.src = SCENES[id].file; }, 400 + i * 250);
+  });
+}
+
+var menu = document.getElementById("sheetGrid");
+ORDER.forEach(function(id){
+  var b = document.createElement("button");
+  b.type = "button";
+  b.setAttribute("data-scene", id);
+  b.textContent = SCENES[id].title;
+  b.addEventListener("click", function(){ stopWalk(); document.getElementById("roomsSheet").hidden = true; viewer.loadScene(id); });
+  menu.appendChild(b);
+});
+
+var mapdot = document.getElementById("mapdot");
+var currentScene = "s01";
+function syncUI(id){
+  currentScene = id;
+  Array.prototype.forEach.call(menu.querySelectorAll("button[data-scene]"), function(btn){
+    btn.classList.toggle("active", btn.getAttribute("data-scene") === id);
+  });
+  document.getElementById("stopName").textContent = shortName(id);
+  document.getElementById("brandRoom").textContent = shortName(id);
+  document.getElementById("mmRoom").textContent = shortName(id);
+  document.getElementById("stopCount").textContent = "Stop " + (ORDER.indexOf(id) + 1) + " of " + ORDER.length;
+  document.getElementById("nextBtn").textContent = "Next: " + shortName(nextIdOf(id)) + " ›";
+  if (POS[id]) mapdot.setAttribute("transform", "translate(" + POS[id][0] + "," + POS[id][1] + ")");
+}
+viewer.on("load", function(){ syncUI(viewer.getScene()); preloadAll(); });
+viewer.on("scenechange", function(id){ syncUI(id); });
+
+/* Facing cone: calibrated per scene so that looking toward the next stop
+   (pano yaw = hsYaw) points the cone at the next stop on the plan. */
+function planAngleTo(from, to){
+  var dx = POS[to][0] - POS[from][0], dy = POS[to][1] - POS[from][1];
+  return Math.atan2(dx, -dy) * 180 / Math.PI;
+}
+(function coneLoop(){
+  try {
+    var yaw = viewer.getYaw();
+    var base = planAngleTo(currentScene, nextIdOf(currentScene));
+    var rot = base + CONE_SIGN * (SCENES[currentScene].hsYaw - yaw);
+    var p = POS[currentScene];
+    if (p) mapdot.setAttribute("transform", "translate(" + p[0] + "," + p[1] + ") rotate(" + rot + ")");
+  } catch(e) {}
+  requestAnimationFrame(coneLoop);
+})();
+
+/* Walk path + a dot at every camera stop, drawn from POS in walk order. */
+(function buildPath(){
+  var layer = document.getElementById("pathlayer");
+  var NS = "http://www.w3.org/2000/svg";
+  var line = document.createElementNS(NS, "polyline");
+  line.setAttribute("points", ORDER.map(function(id){ return POS[id][0] + "," + POS[id][1]; }).join(" "));
+  layer.appendChild(line);
+  ORDER.forEach(function(id){
+    var g = document.createElementNS(NS, "g");
+    g.style.cursor = "pointer";
+    var c = document.createElementNS(NS, "circle");
+    c.setAttribute("cx", POS[id][0]); c.setAttribute("cy", POS[id][1]);
+    c.setAttribute("r", 5.4); c.setAttribute("class", "stopdot");
+    c.setAttribute("fill", COLORS[id][0]);
+    var t = document.createElementNS(NS, "text");
+    t.setAttribute("x", POS[id][0]); t.setAttribute("y", POS[id][1] + 2.3);
+    t.setAttribute("class", "stopnum");
+    t.setAttribute("fill", COLORS[id][1]);
+    t.textContent = parseInt(id.substring(1), 10);
+    g.appendChild(c); g.appendChild(t);
+    g.addEventListener("click", function(){ stopWalk(); viewer.loadScene(id); });
+    layer.appendChild(g);
+  });
+})();
+
+/* Bottom control bar: Back / Next wrap around the loop. */
+document.getElementById("nextBtn").addEventListener("click", function(){
+  stopWalk(); viewer.loadScene(nextIdOf(currentScene));
+});
+document.getElementById("prevBtn").addEventListener("click", function(){
+  stopWalk(); viewer.loadScene(prevIdOf(currentScene));
+});
+var roomsSheet = document.getElementById("roomsSheet");
+document.getElementById("roomsBtn").addEventListener("click", function(){
+  roomsSheet.hidden = !roomsSheet.hidden;
+});
+document.getElementById("sheetClose").addEventListener("click", function(){
+  roomsSheet.hidden = true;
+});
+
+/* Top-bar controls */
+document.getElementById("fsBtn").addEventListener("click", function(){ viewer.toggleFullscreen(); });
+document.getElementById("zoomIn").addEventListener("click", function(){ viewer.setHfov(Math.max(30, viewer.getHfov() - 12)); });
+document.getElementById("zoomOut").addEventListener("click", function(){ viewer.setHfov(Math.min(120, viewer.getHfov() + 12)); });
+
+/* Guided walk: step through every stop in order until the end or any tap. */
+var walkTimer = null, walkBtn = document.getElementById("walkBtn");
+function stopWalk(){
+  if (walkTimer) { clearInterval(walkTimer); walkTimer = null; }
+  walkBtn.classList.remove("on");
+  walkBtn.textContent = "▶ Walk";
+}
+function startWalk(){
+  stopWalk();
+  var i = ORDER.indexOf(currentScene);
+  if (i >= ORDER.length - 1) i = -1;
+  walkBtn.classList.add("on");
+  walkBtn.textContent = "■ Stop";
+  walkTimer = setInterval(function(){
+    i++;
+    if (i >= ORDER.length) { stopWalk(); return; }
+    viewer.loadScene(ORDER[i]);
+  }, 6500);
+}
+walkBtn.addEventListener("click", function(){ walkTimer ? stopWalk() : startWalk(); });
+document.getElementById("panorama").addEventListener("pointerdown", function(){ stopWalk(); hideToast(); });
+
+Array.prototype.forEach.call(document.querySelectorAll("#minimap [data-jump]"), function(g){
+  g.addEventListener("click", function(){ stopWalk(); viewer.loadScene(g.getAttribute("data-jump")); });
+});
+var mm = document.getElementById("minimap"), mmToggle = document.getElementById("mmToggle");
+mmToggle.addEventListener("click", function(){
+  var collapsed = mm.classList.toggle("collapsed");
+  mmToggle.textContent = collapsed ? "+" : "–";
+});
+
+/* Hint toast fades away on its own. */
+var toast = document.getElementById("toast"), toastGone = false;
+function hideToast(){ if (!toastGone) { toastGone = true; toast.classList.add("gone"); } }
+setTimeout(hideToast, 8000);
+</script>
+</body>
+</html>
