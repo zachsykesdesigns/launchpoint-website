@@ -73,6 +73,8 @@ a:focus-visible, .btn:focus-visible, video:focus-visible, iframe:focus-visible {
 .vid-card:hover { transform:translateY(-3px); box-shadow:0 14px 32px rgba(16,20,24,0.10); }
 .vid-card video { width:100%; display:block; background:#000; aspect-ratio:9/16; object-fit:contain; }
 .vid-card img.cover-img { width:100%; display:block; aspect-ratio:16/9; object-fit:cover; }
+.vid-card.wide-card { grid-column:1 / -1; width:100%; max-width:720px; justify-self:center; }
+.vid-card.wide-card video { aspect-ratio:3/2; }
 .vid-card p { padding:12px 14px; margin:0; font-size:.9rem; line-height:1.55; color:var(--muted); }
 
 /* Swipe rails — one image height per rail, captions aligned */
@@ -392,6 +394,13 @@ main section[id] { scroll-margin-top:84px; }
     <div class="vid-grid">
       <div class="vid-card"><video controls preload="metadata" poster="portfolio-airfeet-sdr-v6-poster.jpg" src="portfolio-airfeet-sdr-v6.mp4" aria-label="AirFeet Recovery product film"></video><p><strong>Product film</strong> — the three-element construction story, voiced and edited in-house.</p></div>
       <div class="vid-card"><video controls preload="metadata" poster="portfolio-airfeet-lineup-poster.jpg" src="portfolio-airfeet-lineup-reel.mp4" aria-label="AirFeet Recovery lineup reel — all 18 licensed lines"></video><p><strong>Lineup reel</strong> — all 18 licensed lines in one top-down pass; now running as a paid traffic campaign.</p></div>
+    </div>
+    <h3 class="gallery-title">Ad videos</h3>
+    <p class="gallery-sub">More of the ad work — a collection film, a bundle promo reel, and a retailer spot.</p>
+    <div class="vid-grid">
+      <div class="vid-card wide-card"><video controls preload="metadata" poster="portfolio-airfeet-announcer-poster.jpg" src="https://cdn.shopify.com/videos/c/vp/b64ced422c754e208ec9946caf21f198/b64ced422c754e208ec9946caf21f198.HD-720p-1.6Mbps-102138832.mp4" aria-label="AirFeet Recovery Indiana collection film with British announcer voiceover"></video><p><strong>Collection film</strong> — a British-announcer voiceover over the Indiana slides; it ran as the hero video on the Indiana collection page of the store.</p></div>
+      <div class="vid-card"><video controls preload="metadata" poster="portfolio-airfeet-bundle-poster.jpg" src="portfolio-airfeet-bundle-reel.mp4" aria-label="AirFeet Recovery Bundle and Save promotional reel"></video><p><strong>Bundle &amp; Save reel</strong> — the bundle offer (2 pairs 15% off, 3+ pairs 20% off) cut as a vertical reel for social.</p></div>
+      <div class="vid-card"><video controls preload="metadata" poster="portfolio-airfeet-goodmans-poster.jpg" src="portfolio-airfeet-goodmans-video.mp4" aria-label="AirFeet Recovery retailer video for Goodman's Shoes, Indianapolis"></video><p><strong>Retailer spot</strong> — produced for Goodman's Shoes in Indianapolis to announce the line's arrival in store.</p></div>
     </div>
     <h3 class="gallery-title">Ad creative &amp; seasonal campaigns</h3>
     <p class="gallery-sub">Swipe through a sample — brand ads, the full lineup, and game-day creative.</p>
