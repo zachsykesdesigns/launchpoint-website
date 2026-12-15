@@ -11,6 +11,7 @@
 <meta property="og:title" content="Zach Sykes — Design &amp; Marketing Portfolio">
 <meta property="og:description" content="Interactive 3D walkthroughs, website designs and revamps, marketing campaigns, and storefront design — the work of Zach Sykes.">
 <meta property="og:image" content="portfolio-mark.png">
+<meta name="theme-color" content="#000000">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
@@ -126,13 +127,100 @@ a:focus-visible, .btn:focus-visible, video:focus-visible, iframe:focus-visible {
   .pf-hero .hero-ctas { flex-direction:column; }
   .pf-hero .hero-ctas .btn { text-align:center; }
 }
+/* ---- 2026 enhancement layer — progressive; content is fully visible with no JS and no animation support ---- */
+
+/* Cross-document view transitions: soft page crossfade where the browser supports it */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+  ::view-transition-old(root), ::view-transition-new(root) { animation-duration:.35s; }
+}
+
+/* Reading progress — 3px orange rule pinned to the very top; CSS scroll-driven, JS fallback in the page script */
+.scroll-progress { position:fixed; top:0; left:0; right:0; height:3px; z-index:101; background:linear-gradient(90deg, var(--accent), var(--accent-dark)); transform-origin:0 50%; transform:scaleX(0); pointer-events:none; }
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .scroll-progress { animation:pf-progress linear both; animation-timeline:scroll(root block); }
+  }
+}
+@keyframes pf-progress { from { transform:scaleX(0); } to { transform:scaleX(1); } }
+
+/* Sticky header — condenses and deepens its glass once the page scrolls (JS toggles .scrolled) */
+.site-header { transition:background .3s ease, box-shadow .3s ease; }
+.header-inner { transition:height .3s ease; }
+.site-header.scrolled { background:rgba(7,10,13,0.97); box-shadow:0 10px 30px rgba(0,0,0,0.35); }
+.site-header.scrolled .header-inner { height:56px; }
+.main-nav a { position:relative; }
+.main-nav a::after { content:""; position:absolute; left:0; right:100%; bottom:-6px; height:2px; border-radius:2px; background:var(--accent); transition:right .25s ease; }
+.main-nav a:hover::after, .main-nav a:focus-visible::after { right:0; }
+@media (max-width:720px) { .main-nav a::after { display:none; } }
+
+/* Hero — faint warm glow behind the pure-black hero, soft halo on the mark, staggered entrance */
+.pf-hero { position:relative; overflow:hidden; }
+.pf-hero::before { content:""; position:absolute; inset:0; background:radial-gradient(720px 420px at 82% -8%, rgba(232,89,12,0.15), transparent 62%), radial-gradient(900px 520px at -10% 115%, rgba(255,255,255,0.05), transparent 60%); pointer-events:none; }
+.pf-hero .container { position:relative; }
+.pf-hero .mark { box-shadow:0 14px 34px rgba(0,0,0,0.55), 0 0 0 6px rgba(232,89,12,0.07), 0 0 44px rgba(232,89,12,0.13); }
+@media (prefers-reduced-motion: no-preference) {
+  .pf-hero .mark { animation:pf-rise .7s cubic-bezier(.22,.8,.3,1) both; }
+  .pf-hero .hero-eyebrow { animation:pf-rise .7s .06s cubic-bezier(.22,.8,.3,1) both; }
+  .pf-hero h1 .w { display:inline-block; animation:pf-rise .8s cubic-bezier(.22,.8,.3,1) both; }
+  .pf-hero h1 .w.d1 { animation-delay:.12s; }
+  .pf-hero h1 .w.d2 { animation-delay:.22s; }
+  .pf-hero h1 .w.d3 { animation-delay:.32s; }
+  .pf-hero p.lede { animation:pf-rise .8s .3s cubic-bezier(.22,.8,.3,1) both; }
+  .pf-hero .hero-ctas { animation:pf-rise .8s .4s cubic-bezier(.22,.8,.3,1) both; }
+}
+@keyframes pf-rise { from { opacity:0; transform:translateY(18px); } to { opacity:1; transform:none; } }
+
+/* Stat band — a whisper of depth under the orange rule */
+.pf-stats { background:linear-gradient(180deg, #0e1319 0%, var(--dark) 34%); }
+
+/* Skills ticker — quiet marquee under the stat band, edge-faded, pauses on hover */
+.pf-ticker { background:#000; overflow:hidden; border-top:1px solid rgba(255,255,255,0.08); padding:15px 0; -webkit-mask-image:linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent); mask-image:linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent); }
+.pf-ticker-track { display:flex; width:max-content; animation:pf-tick 32s linear infinite; }
+.pf-ticker:hover .pf-ticker-track { animation-play-state:paused; }
+.pf-ticker span { display:inline-flex; align-items:center; gap:26px; padding-right:26px; font-size:.82rem; font-weight:700; letter-spacing:.16em; text-transform:uppercase; color:rgba(255,255,255,0.62); white-space:nowrap; }
+.pf-ticker span::after { content:""; width:7px; height:7px; border-radius:2px; background:var(--accent); flex:none; }
+@keyframes pf-tick { to { transform:translateX(-50%); } }
+
+/* Scroll reveal — armed only when JS runs (html.js), so no-JS and no-IO visitors see everything */
+html.js .rv { opacity:0; transform:translateY(22px); }
+html.js .rv.in { opacity:1; transform:none; transition:opacity .7s ease, transform .7s cubic-bezier(.22,.8,.3,1); transition-delay:var(--rvd, 0s); }
+html.js .card.rv.in:hover { transform:translateY(-4px); }
+html.js .strip-card.rv.in:hover, html.js .vid-card.rv.in:hover { transform:translateY(-3px); }
+
+/* Micro-interactions — primary-button sheen, card accent sweeps, media zoom, badge lift */
+.btn-primary { position:relative; overflow:hidden; }
+.btn-primary::after { content:""; position:absolute; top:0; bottom:0; left:-70%; width:45%; background:linear-gradient(105deg, transparent, rgba(255,255,255,0.35), transparent); transform:skewX(-18deg); transition:left .55s ease; pointer-events:none; }
+.btn-primary:hover::after { left:115%; }
+#skills .card { overflow:hidden; transition:transform .25s ease, box-shadow .25s ease, border-color .25s ease; }
+#skills .card:hover { border-color:color-mix(in srgb, var(--accent) 45%, var(--line)); }
+#skills .card::after { content:""; position:absolute; left:0; right:0; bottom:0; height:3px; background:linear-gradient(90deg, var(--accent), transparent 78%); transform:scaleX(0); transform-origin:0 50%; transition:transform .35s ease; }
+#skills .card:hover::after { transform:scaleX(1); }
+.strip-card img { transition:transform .5s cubic-bezier(.22,.8,.3,1); }
+.strip-card:hover img { transform:scale(1.045); }
+.scroll-strip { scrollbar-color:rgba(232,89,12,0.5) transparent; }
+.scroll-strip::-webkit-scrollbar-thumb { background:rgba(232,89,12,0.45); }
+.vid-card { transition:transform .25s ease, box-shadow .25s ease, border-color .25s ease; }
+.vid-card:hover { border-color:color-mix(in srgb, var(--accent) 40%, var(--line)); }
+.case-head img.badge-img { transition:transform .3s ease, box-shadow .3s ease; }
+.case:hover .case-head img.badge-img { transform:translateY(-2px) rotate(-1.2deg); box-shadow:0 12px 26px rgba(16,20,24,0.12); }
+.tour-frame { transition:border-color .3s ease, box-shadow .3s ease; }
+.tour-frame:hover { border-color:rgba(232,89,12,0.55); box-shadow:0 24px 60px rgba(0,0,0,0.5), 0 0 0 1px rgba(232,89,12,0.22), 0 18px 50px rgba(232,89,12,0.10); }
+
+/* Type polish + anchor offset so section titles never hide under the fixed header */
+main .section p, main .section li { text-wrap:pretty; }
+main section[id] { scroll-margin-top:84px; }
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior:auto; }
-  * { transition:none !important; }
+  *, *::before, *::after { transition:none !important; animation:none !important; }
+  html.js .rv { opacity:1 !important; transform:none !important; }
+  .scroll-progress { display:none; }
 }
 </style>
 </head>
 <body>
+<div class="scroll-progress" aria-hidden="true"></div>
 <header class="site-header" id="site-header"><div class="container header-inner">
 <a href="index.html" class="logo">Launchpoint<span> Media</span></a>
 <nav class="main-nav" id="main-nav">
@@ -149,7 +237,7 @@ a:focus-visible, .btn:focus-visible, video:focus-visible, iframe:focus-visible {
   <div class="container">
     <img class="mark" src="portfolio-mark.png" alt="Launchpoint Media logo">
     <p class="hero-eyebrow">Zach Sykes — Design &amp; Marketing Portfolio</p>
-    <h1>I design websites, run the marketing,<br><span class="accent">and build in 3D.</span></h1>
+    <h1><span class="w d1">I design websites,</span> <span class="w d2">run the marketing,</span><br><span class="accent w d3">and build in 3D.</span></h1>
     <p class="lede">I'm Zach Sykes, a designer and marketer based in Brown County, Indiana. I hold a Bachelor of Science in Informatics from Indiana University, and I spent six years as a draftsman at Huntington Ingalls Industries — promoted to Drafter II and a Certified SOLIDWORKS Associate — before moving into design and marketing full-time. Today I direct creative for AirFeet Recovery and run Launchpoint Media, my studio for small-business websites and marketing. Everything below is my work.</p>
     <div class="hero-ctas">
       <a href="#walkthrough" class="btn btn-primary">See the Work</a>
@@ -161,13 +249,16 @@ a:focus-visible, .btn:focus-visible, video:focus-visible, iframe:focus-visible {
 <!-- STAT BAND -->
 <section class="pf-stats">
   <div class="container">
-    <div class="pf-stat"><div class="num">250,000</div><div class="lbl">Facebook views in 90 days for AirFeet Recovery — from a standing start</div></div>
-    <div class="pf-stat"><div class="num">0 &rarr; 90</div><div class="lbl">Pairs sold online in the same 90 days, growing month over month</div></div>
-    <div class="pf-stat"><div class="num">3.1&times; ROAS</div><div class="lbl">Documented ad test I ran: $150.37 in spend returned $471.97 in sales</div></div>
-    <div class="pf-stat"><div class="num">35+</div><div class="lbl">Videos I produced in 90 days — product, seasonal, testimonial, game-day</div></div>
-    <div class="pf-stat"><div class="num">530</div><div class="lbl">SKUs across 18 product lines in the storefront I designed and built</div></div>
+    <div class="pf-stat"><div class="num"><span class="count" data-count="250000" data-format="comma">250,000</span></div><div class="lbl">Facebook views in 90 days for AirFeet Recovery — from a standing start</div></div>
+    <div class="pf-stat"><div class="num">0 &rarr; <span class="count" data-count="90">90</span></div><div class="lbl">Pairs sold online in the same 90 days, growing month over month</div></div>
+    <div class="pf-stat"><div class="num"><span class="count" data-count="3.1" data-decimals="1">3.1</span>&times; ROAS</div><div class="lbl">Documented ad test I ran: $150.37 in spend returned $471.97 in sales</div></div>
+    <div class="pf-stat"><div class="num"><span class="count" data-count="35">35</span>+</div><div class="lbl">Videos I produced in 90 days — product, seasonal, testimonial, game-day</div></div>
+    <div class="pf-stat"><div class="num"><span class="count" data-count="530">530</span></div><div class="lbl">SKUs across 18 product lines in the storefront I designed and built</div></div>
   </div>
 </section>
+
+<!-- SKILLS TICKER -->
+<div class="pf-ticker" aria-hidden="true"><div class="pf-ticker-track"><span>Web &amp; UX Design</span><span>3D Walkthroughs</span><span>Shopify Storefronts</span><span>Meta Advertising</span><span>Video Production</span><span>Branding &amp; Logo Design</span><span>SOLIDWORKS &amp; CAD</span><span>Website Revamps</span><span>Web &amp; UX Design</span><span>3D Walkthroughs</span><span>Shopify Storefronts</span><span>Meta Advertising</span><span>Video Production</span><span>Branding &amp; Logo Design</span><span>SOLIDWORKS &amp; CAD</span><span>Website Revamps</span></div></div>
 
 <!-- ABOUT / SKILLS -->
 <section class="section" id="skills">
@@ -371,5 +462,94 @@ a:focus-visible, .btn:focus-visible, video:focus-visible, iframe:focus-visible {
 <p><a href="mailto:zachsykesdesigns@gmail.com">zachsykesdesigns@gmail.com</a></p>
 </div></footer>
 <script src="script.js?v=16"></script>
+<script>
+/* Portfolio enhancement layer — header state, scroll progress fallback, reveals, counters.
+   Progressive enhancement only: the page is complete and readable without this script. */
+(function () {
+  'use strict';
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.documentElement.classList.add('js');
+
+  /* Sticky header: condensed, deeper glass after scrolling */
+  var header = document.getElementById('site-header');
+  if (header) {
+    var onScrollHeader = function () { header.classList.toggle('scrolled', window.scrollY > 24); };
+    window.addEventListener('scroll', onScrollHeader, { passive: true });
+    onScrollHeader();
+  }
+
+  /* Reading progress: JS fallback where CSS scroll timelines are unavailable */
+  var bar = document.querySelector('.scroll-progress');
+  if (bar && !reduceMotion && !(window.CSS && CSS.supports('animation-timeline: scroll()'))) {
+    var ticking = false;
+    window.addEventListener('scroll', function () {
+      if (ticking) return;
+      ticking = true;
+      window.requestAnimationFrame(function () {
+        var max = document.documentElement.scrollHeight - window.innerHeight;
+        bar.style.transform = 'scaleX(' + (max > 0 ? Math.min(window.scrollY / max, 1) : 0) + ')';
+        ticking = false;
+      });
+    }, { passive: true });
+  }
+
+  /* Scroll reveals with a small per-group stagger; hover states are restored after each reveal */
+  var revealSel = '.section .section-eyebrow, .section h2, .section-lead, .card, .pf-stat, .case-head, .case .container > ul li, .tour-feature ul li, .strip-card, .vid-card, .quote-card, .tour-frame, .tour-note, .cta-box, .gallery-title, .gallery-sub';
+  var targets = Array.prototype.slice.call(document.querySelectorAll(revealSel));
+  targets.forEach(function (el) {
+    el.classList.add('rv');
+    var sibs = Array.prototype.filter.call(el.parentNode.children, function (c) { return c.classList && c.classList.contains('rv'); });
+    el.style.setProperty('--rvd', Math.min(sibs.indexOf(el) * 0.07, 0.35) + 's');
+  });
+  function armReveal(el) {
+    window.setTimeout(function () { el.classList.remove('rv', 'in'); el.style.removeProperty('--rvd'); }, 1500);
+  }
+  if ('IntersectionObserver' in window && !reduceMotion) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add('in'); armReveal(e.target); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+    targets.forEach(function (el) { io.observe(el); });
+  } else {
+    targets.forEach(function (el) { el.classList.add('in'); armReveal(el); });
+  }
+
+  /* Animated stat counters — the server-rendered text is already the final value */
+  function formatCount(el, val) {
+    var decimals = parseInt(el.getAttribute('data-decimals') || '0', 10);
+    var out = decimals ? val.toFixed(decimals) : String(Math.round(val));
+    if (el.getAttribute('data-format') === 'comma') {
+      var parts = out.split('.');
+      parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+      out = parts.join('.');
+    }
+    return out;
+  }
+  function runCounter(el) {
+    var target = parseFloat(el.getAttribute('data-count'));
+    if (isNaN(target)) return;
+    if (reduceMotion || !('requestAnimationFrame' in window)) { el.textContent = formatCount(el, target); return; }
+    var dur = 1300, start = null;
+    function step(ts) {
+      if (!start) start = ts;
+      var p = Math.min((ts - start) / dur, 1);
+      var eased = 1 - Math.pow(1 - p, 3);
+      el.textContent = formatCount(el, target * eased);
+      if (p < 1) window.requestAnimationFrame(step);
+    }
+    window.requestAnimationFrame(step);
+  }
+  var counters = Array.prototype.slice.call(document.querySelectorAll('.pf-stat .count'));
+  if ('IntersectionObserver' in window) {
+    var cio = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) { runCounter(e.target); cio.unobserve(e.target); } });
+    }, { threshold: 0.4 });
+    counters.forEach(function (el) { cio.observe(el); });
+  } else {
+    counters.forEach(runCounter);
+  }
+})();
+</script>
 </body>
 </html>
