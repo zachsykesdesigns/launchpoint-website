@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>The Golden Dawn — A Practice Library</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#060913;
+    --panel:#0a1120;
+    --panel-2:#0d1526;
+    --gold:#c9a227;
+    --gold-bright:#e8c766;
+    --ink:#ece5d3;
+    --muted:#9aa3b5;
+    --line:rgba(201,162,39,.28);
+    --line-soft:rgba(201,162,39,.14);
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:'Inter',system-ui,-apple-system,sans-serif;
+    font-size:16px;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,.serif{font-family:'Cormorant Garamond',Georgia,'Times New Roman',serif}
+
+  /* ---------- Hero ---------- */
+  .hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line)}
+  .hero img{
+    display:block;width:100%;height:62vh;min-height:340px;max-height:640px;
+    object-fit:cover;object-position:center 38%;
+  }
+  .hero-shade{
+    position:absolute;inset:0;
+    background:linear-gradient(to bottom,rgba(6,9,19,.38) 0%,rgba(6,9,19,.05) 34%,rgba(6,9,19,.72) 78%,var(--bg) 100%);
+  }
+  .hero-text{
+    position:absolute;left:0;right:0;bottom:0;
+    padding:0 22px 30px;text-align:center;
+  }
+  .kicker{
+    font-size:.72rem;letter-spacing:.42em;text-transform:uppercase;
+    color:var(--gold-bright);font-weight:600;margin-bottom:10px;
+  }
+  .hero h1{
+    font-size:clamp(2.6rem,9vw,4.6rem);font-weight:600;line-height:1.02;
+    color:#f7efdb;text-shadow:0 2px 30px rgba(0,0,0,.65);letter-spacing:.01em;
+  }
+  .hero .sub{
+    font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;
+    font-size:clamp(1.15rem,4.4vw,1.5rem);color:var(--gold-bright);margin-top:6px;
+  }
+  .hero-intro{
+    max-width:640px;margin:26px auto 0;padding:0 22px;text-align:center;
+    color:var(--muted);font-size:1rem;
+  }
+  .ladder{
+    max-width:860px;margin:22px auto 6px;padding:16px 22px 4px;text-align:center;
+  }
+  .ladder .rule{height:1px;background:linear-gradient(to right,transparent,var(--line),transparent);margin-bottom:16px}
+  .ladder p{
+    font-family:'Cormorant Garamond',Georgia,serif;
+    font-size:clamp(1.02rem,4vw,1.3rem);letter-spacing:.06em;color:var(--ink);
+  }
+  .ladder .hz{color:var(--gold-bright);font-weight:600}
+  .ladder .dot{color:var(--gold);padding:0 .35em}
+  .ladder .note{font-family:'Inter',sans-serif;font-size:.8rem;color:var(--muted);letter-spacing:.14em;text-transform:uppercase;margin-top:8px}
+
+  /* ---------- Sections ---------- */
+  main{max-width:860px;margin:0 auto;padding:8px 18px 20px}
+  .section-head{display:flex;align-items:center;gap:16px;margin:52px 4px 22px}
+  .section-head::before,.section-head::after{content:"";flex:1;height:1px;background:linear-gradient(to right,transparent,var(--line),transparent)}
+  .section-head h2{
+    font-size:1.35rem;font-weight:600;letter-spacing:.34em;text-transform:uppercase;
+    color:var(--gold-bright);white-space:nowrap;font-family:'Inter',sans-serif;
+  }
+  .section-sub{text-align:center;color:var(--muted);font-size:.94rem;margin:-10px auto 26px;max-width:560px}
+
+  /* ---------- Cards ---------- */
+  .card{
+    background:linear-gradient(180deg,var(--panel-2),var(--panel));
+    border:1px solid var(--line-soft);border-radius:14px;overflow:hidden;
+    margin-bottom:30px;box-shadow:0 14px 40px rgba(0,0,0,.45);
+  }
+  .card-art{display:block;width:100%;height:210px;object-fit:cover;object-position:center 30%;border-bottom:1px solid var(--line-soft)}
+  .card-body{padding:22px 20px 10px}
+  .card h3{font-size:1.9rem;font-weight:600;color:#f4ecd7;line-height:1.15}
+  .card .desc{color:var(--muted);font-size:.96rem;margin:8px 0 18px;max-width:600px}
+
+  /* ---------- Tracks ---------- */
+  .track{border-top:1px solid var(--line-soft);padding:14px 2px 16px}
+  .track-head{display:flex;align-items:baseline;gap:12px;margin-bottom:9px}
+  .num{
+    font-family:'Cormorant Garamond',Georgia,serif;font-size:1.25rem;font-weight:700;
+    color:var(--gold);min-width:2ch;text-align:right;
+  }
+  .track-name{font-weight:500;color:var(--ink);flex:1}
+  .dur{color:var(--muted);font-size:.85rem;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .pending-tag{
+    font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold-bright);
+    border:1px solid var(--line);border-radius:20px;padding:2px 9px;white-space:nowrap;
+  }
+  audio{width:100%;height:42px;display:block;border-radius:8px;outline:none}
+  audio:focus-visible{box-shadow:0 0 0 2px var(--gold)}
+  .track.pending audio{opacity:.45}
+  .pending-note{font-size:.8rem;color:var(--muted);font-style:italic;margin-top:6px}
+
+  /* ---------- Footer ---------- */
+  footer{
+    border-top:1px solid var(--line-soft);margin-top:56px;
+    padding:34px 22px 44px;text-align:center;
+  }
+  footer .closing{
+    font-family:'Cormorant Garamond',Georgia,serif;font-size:1.25rem;font-style:italic;color:var(--ink);
+  }
+  footer .small{margin-top:12px;font-size:.78rem;color:var(--muted);letter-spacing:.08em}
+  footer .small a{color:var(--muted);text-decoration:none;border-bottom:1px dotted var(--line)}
+  footer .small a:hover{color:var(--gold-bright)}
+
+  @media (min-width:640px){
+    .card-art{height:280px}
+    .card-body{padding:28px 30px 14px}
+    main{padding:8px 24px 20px}
+  }
+</style>
+</head>
+<body>
+
+<!-- ================= HERO ================= -->
+<header class="hero">
+  <img src="gd-art/hero.webp" alt="Two pillars, black and white, with a shaft of light descending between them at dawn">
+  <div class="hero-shade"></div>
+  <div class="hero-text">
+    <div class="kicker">A Private Listening Library</div>
+    <h1>The Golden Dawn</h1>
+    <div class="sub">The understanding first — then the ritual itself.</div>
+  </div>
+</header>
+
+<p class="hero-intro">
+  The order&rsquo;s foundation practices, rebuilt with the singing bowls: each rite is taught
+  first, center by center and word by word, and then performed whole, so it can be followed
+  in practice. Banish first. Then build the light.
+</p>
+
+<div class="ladder">
+  <div class="rule"></div>
+  <p>Crown <span class="hz">480</span><span class="dot">&middot;</span>Throat <span class="hz">384</span><span class="dot">&middot;</span>Heart <span class="hz">341.3</span><span class="dot">&middot;</span>Sacral <span class="hz">288</span><span class="dot">&middot;</span>Root <span class="hz">256</span></p>
+  <p class="note">The ladder of the pillar &mdash; and the Rose Cross at 432</p>
+</div>
+
+<main>
+
+  <!-- ================= THE RITUALS ================= -->
+  <div class="section-head"><h2>The Rituals</h2></div>
+  <p class="section-sub">Five rites, in the order of practice. For each: the understanding, then the ritual itself.</p>
+
+  <!-- The Banishing of the Pentagram -->
+  <article class="card">
+    <img class="card-art" src="gd-art/pentagram.webp" alt="A flaming golden pentagram in a dark temple, elemental flames at the four quarters" loading="lazy">
+    <div class="card-body">
+      <h3>The Banishing of the Pentagram</h3>
+      <p class="desc">Clearing and balancing the sphere of sensation — the daily foundation on which everything else stands.</p>
+
+      <div class="track">
+        <div class="track-head"><span class="num">01</span><span class="track-name">The Understanding, Part One</span><span class="dur">14:38</span></div>
+        <audio controls preload="none" src="gd-audio/golden-dawn-banishing-bowl-part-01.mp3"></audio>
+      </div>
+      <div class="track">
+        <div class="track-head"><span class="num">02</span><span class="track-name">The Understanding, Part Two</span><span class="dur">12:10</span></div>
+        <audio controls preload="none" src="gd-audio/golden-dawn-banishing-bowl-part-02.mp3"></audio>
+      </div>
+      <div class="track">
+        <div class="track-head"><span class="num">03</span><span class="track-name">The Ritual Itself</span><span class="dur">9:31</span></div>
+        <audio controls preload="none" src="gd-audio/golden-dawn-banishing-ritual.mp3"></audio>
+      </div>
+    </div>
+  </article>
+
+  <!-- The Banishing of the Hexagram -->
+  <article class="card">
+    <img class="card-art" src="gd-art/hexagram.webp" alt="Two interlaced golden triangles forming a hexagram among the planets and stars" loading="lazy">
+    <div class="card-body">
+      <h3>The Banishing of the Hexagram</h3>
+      <p class="desc">The planetary banishing — ARARITA vibrated at the quarters, and the keyword I.N.R.I. unfolded in the signs of L.V.X.</p>
+
+      <div class="track pending">
+        <div class="track-head"><span class="num">04</span><span class="track-name">The Understanding</span><span class="pending-tag">In preparation</span></div>
+        <audio controls preload="none" src="gd-audio/golden-dawn-hexagram-part-01.mp3"></audio>
+        <p class="pending-note">This recording is still being built — the player will come alive as soon as it is added.</p>
+      </div>
+      <div class="track pending">
+        <div class="track-head"><span class="num">05</span><span class="track-name">The Ritual Itself</span><span class="pending-tag">In preparation</span></div>
+        <audio controls preload="none" src="gd-audio/golden-dawn-hexagram-ritual.mp3"></audio>
+        <p class="pending-note">This recording is still being built — the player will come alive as soon as it is added.</p>
+      </div>
+    </div>
+  </article>
+
+  <!-- The Middle Pillar -->
+  <article class="card">
+    <img class="card-art" src="gd-art/middle-pillar.webp" alt="A robed figure with five glowing spheres of light aligned down the body" loading="lazy">
+    <div class="card-body">
+      <h3>The Middle Pillar</h3>
+      <p class="desc">Building and charging the Body of Light, center by center — crown to root, each on its own frequency.</p>
+
+      <div class="track">
+        <div class="track-head"><span class="num">06</span><span class="track-name">The Understanding, Part One</span><span class="dur">20:04</span></div>
+        <audio controls preload="none" src="gd-audio/golden-dawn-middle-pillar-bowl-part-01.mp3"></audio>
+      </div>
+      <div class="track">
+        <div class="track-head"><span class="num">07</span><span class="track-name">The Understanding, Part Two</span><span class="dur">15:59</span></div>
+        <audio controls preload="none" src="gd-audio/golden-dawn-middle-pillar-bowl-part-02.mp3"></audio>
+      </div>
+      <div class="track">
+        <div class="track-head"><span class="num">08</span><span class="track-name">The Ritual Itself</span><span class="dur">11:49</span></div>
+        <audio controls preload="none" src="gd-audio/golden-dawn-middle-pillar-ritual.mp3"></audio>
+      </div>
+    </div>
+  </article>
+
+  <!-- Healing by the Middle Pillar -->
+  <article class="card">
+    <img class="card-art" src="gd-art/healing.webp" alt="Two hands of golden light streaming down over a figure whose centers glow" loading="lazy">
+    <div class="card-body">
+      <h3>Healing by the Middle Pillar</h3>
+      <p class="desc">The charged light of the pillar, directed where healing is needed — the pattern re-impressed, the crystal re-formed.</p>
+
+      <div class="track">
+        <div class="track-head"><span class="num">09</span><span class="track-name">The Understanding</span><span class="dur">14:56</span></div>
+        <audio controls preload="none" src="gd-audio/golden-dawn-healing-pillar-part-01.mp3"></audio>
+      </div>
+      <div class="track">
+        <div class="track-head"><span class="num">10</span><span class="track-name">The Ritual Itself</span><span class="dur">11:17</span></div>
+        <audio controls preload="none" src="gd-audio/golden-dawn-healing-pillar-ritual.mp3"></audio>
+      </div>
+    </div>
+  </article>
+
+  <!-- The Rose Cross -->
+  <article class="card">
+    <img class="card-art" src="gd-art/rose-cross.webp" alt="A golden cross with a crimson rose at its heart, ringed by six smaller crosses of light" loading="lazy">
+    <div class="card-body">
+      <h3>The Rose Cross</h3>
+      <p class="desc">The rite of healing and protection — six crosses of light traced around the body, sealed in Lux.</p>
+
+      <div class="track">
+        <div class="track-head"><span class="num">11</span><span class="track-name">The Understanding</span><span class="dur">10:52</span></div>
+        <audio controls preload="none" src="gd-audio/golden-dawn-rose-cross-part-01.mp3"></audio>
+      </div>
+      <div class="track">
+        <div class="track-head"><span class="num">12</span><span class="track-name">The Ritual Itself</span><span class="dur">6:06</span></div>
+        <audio controls preload="none" src="gd-audio/golden-dawn-rose-cross-ritual.mp3"></audio>
+      </div>
+    </div>
+  </article>
+
+  <!-- ================= THE CHAPTERS ================= -->
+  <div class="section-head"><h2>The Chapters</h2></div>
+  <p class="section-sub">The order&rsquo;s teaching, read from its own papers — the hall before the work.</p>
+
+  <article class="card">
+    <img class="card-art" src="gd-art/neophyte.webp" alt="The Neophyte hall: black and white pillars, a checkered floor, and a candidate in white before the altar" loading="lazy">
+    <div class="card-body">
+      <h3>Chapter One — The Neophyte Hall (0=0)</h3>
+      <p class="desc">The order&rsquo;s first teaching in full: the vows, the grade, the initiation, the temple and its symbols, and the knowledge lectures — in ten parts.</p>
+
+      <div class="track">
+        <div class="track-head"><span class="num">I</span><span class="track-name">Part One</span><span class="dur">14:35</span></div>
+        <audio controls preload="none" src="gd-audio/golden-dawn-ch01-part-01.mp3"></audio>
+      </div>
+      <div class="track">
+        <div class="track-head"><span class="num">II</span><span class="track-name">Part Two</span><span class="dur">14:19</span></div>
+        <audio controls preload="none" src="gd-audio/golden-dawn-ch01-part-02.mp3"></audio>
+      </div>
+      <div class="track">
+        <div class="track-head"><span class="num">III</span><span class="track-name">Part Three</span><span class="dur">14:54</span></div>
+        <audio controls preload="none" src="gd-audio/golden-dawn-ch01-part-03.mp3"></audio>
+      </div>
+      <div class="track">
+        <div class="track-head"><span class="num">IV</span><span class="track-name">Part Four</span><span class="dur">14:36</span></div>
+        <audio controls preload="none" src="gd-audio/golden-dawn-ch01-part-04.mp3"></audio>
+      </div>
+      <div class="track">
+        <div class="track-head"><span class="num">V</span><span class="track-name">Part Five</span><span class="dur">14:24</span></div>
+        <audio controls preload="none" src="gd-audio/golden-dawn-ch01-part-05.mp3"></audio>
+      </div>
+      <div class="track">
+        <div class="track-head"><span class="num">VI</span><span class="track-name">Part Six</span><span class="dur">14:48</span></div>
+        <audio controls preload="none" src="gd-audio/golden-dawn-ch01-part-06.mp3"></audio>
+      </div>
+      <div class="track">
+        <div class="track-head"><span class="num">VII</span><span class="track-name">Part Seven</span><span class="dur">15:18</span></div>
+        <audio controls preload="none" src="gd-audio/golden-dawn-ch01-part-07.mp3"></audio>
+      </div>
+      <div class="track">
+        <div class="track-head"><span class="num">VIII</span><span class="track-name">Part Eight</span><span class="dur">14:54</span></div>
+        <audio controls preload="none" src="gd-audio/golden-dawn-ch01-part-08.mp3"></audio>
+      </div>
+      <div class="track">
+        <div class="track-head"><span class="num">IX</span><span class="track-name">Part Nine</span><span class="dur">14:30</span></div>
+        <audio controls preload="none" src="gd-audio/golden-dawn-ch01-part-09.mp3"></audio>
+      </div>
+      <div class="track">
+        <div class="track-head"><span class="num">X</span><span class="track-name">Part Ten</span><span class="dur">16:18</span></div>
+        <audio controls preload="none" src="gd-audio/golden-dawn-ch01-part-10.mp3"></audio>
+      </div>
+    </div>
+  </article>
+
+</main>
+
+<footer>
+  <p class="closing">Built from the order&rsquo;s original papers. For private practice.</p>
+  <p class="small">A private page, kept off the map &middot; <a href="https://mylaunchpointmedia.com">mylaunchpointmedia.com</a></p>
+</footer>
+
+<script>
+  // One voice at a time: pause any other track when a new one starts.
+  document.querySelectorAll('audio').forEach(function(a){
+    a.addEventListener('play', function(){
+      document.querySelectorAll('audio').forEach(function(b){ if(b !== a) b.pause(); });
+    });
+  });
+</script>
+
+</body>
+</html>
