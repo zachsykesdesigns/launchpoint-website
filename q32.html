@@ -298,9 +298,7 @@
     .amenity span { display:block; color:var(--muted); font-size:.86rem; margin-top:5px; }
 
     .gallery { padding: 0 0 clamp(78px, 10vw, 132px); background: var(--bg); }
-    .gallery-stage { min-height: 520px; position:relative; overflow:hidden; color:#fff; background: linear-gradient(115deg, #171a17, #444134 60%, #77512e); display:grid; place-items:center; text-align:center; }
-    .gallery-stage::before { content:""; position:absolute; inset:0; background: linear-gradient(90deg, transparent 0 22%, rgba(255,255,255,.08) 22.2% 22.5%, transparent 22.7% 68%, rgba(255,255,255,.1) 68.2% 68.5%, transparent 68.7%), linear-gradient(0deg, transparent 0 31%, rgba(255,255,255,.07) 31.2% 31.5%, transparent 31.7%); }
-    .gallery-stage::after { content:""; position:absolute; left:8%; right:8%; bottom:0; height:38%; background: linear-gradient(130deg, #34332e, #191a17); clip-path:polygon(0 30%, 54% 0, 100% 37%, 100% 100%, 0 100%); opacity:.8; }
+    .gallery-stage { width:min(880px, 100%); margin:0 auto; aspect-ratio:16/9; position:relative; overflow:hidden; color:#fff; background:#101010; border-radius:14px; }
     .gallery-copy { position:relative; z-index:2; padding:36px; }
     .play { width:72px; height:72px; margin: 0 auto 26px; border:1px solid rgba(255,255,255,.45); border-radius:50%; display:grid; place-items:center; }
     .play svg { width:22px; fill:#fff; margin-left:5px; }
@@ -344,7 +342,7 @@
       .district-list { grid-template-columns:repeat(2,1fr); }
       .district:nth-child(odd) { border-right:1px solid var(--line); }
       .amenity-grid { grid-template-columns:repeat(2,1fr); }
-      .gallery-stage { min-height:460px; }
+
     }
 
     @media (max-width: 620px) {
@@ -381,7 +379,7 @@
       .amenity-grid { grid-template-columns:1fr; }
       .amenity { min-height:148px; flex-direction:row; align-items:center; gap:24px; justify-content:flex-start; }
       .amenity-icon { flex:0 0 42px; }
-      .gallery-stage { min-height:430px; }
+
       .contact-grid { gap:46px; }
       .footer-inner { flex-direction:column; align-items:flex-start; }
     }
