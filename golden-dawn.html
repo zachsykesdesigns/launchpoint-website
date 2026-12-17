@@ -113,6 +113,60 @@
   .track.pending audio{opacity:.45}
   .pending-note{font-size:.8rem;color:var(--muted);font-style:italic;margin-top:6px}
 
+  /* ---------- Tarot ---------- */
+  .tarot-body{text-align:center}
+  .tarot-body .desc{margin-left:auto;margin-right:auto}
+  .tarot-stage{display:flex;flex-direction:column;align-items:center;padding:6px 0 16px}
+  .tarot-frame{
+    width:min(300px,78vw);aspect-ratio:10/17;border:1px solid var(--gold);border-radius:14px;
+    overflow:hidden;background:radial-gradient(ellipse at center,var(--panel-2),var(--panel));
+    box-shadow:0 0 0 1px rgba(0,0,0,.6),0 0 34px rgba(201,162,39,.22),0 18px 44px rgba(0,0,0,.5);
+    perspective:900px;transition:transform .3s ease;transform-style:preserve-3d;
+  }
+  .tarot-face{width:100%;height:100%;display:block;object-fit:cover}
+  .tarot-face.back{object-fit:contain;background:#0a1120}
+  .tarot-face.reversed{transform:rotate(180deg)}
+  .tarot-frame.shuffling{animation:tarot-shuffle .6s ease-in-out}
+  @keyframes tarot-shuffle{
+    0%{transform:translateX(0) rotate(0deg)}
+    18%{transform:translateX(-7px) rotate(-1.6deg)}
+    38%{transform:translateX(6px) rotate(1.4deg)}
+    58%{transform:translateX(-5px) rotate(-1deg)}
+    78%{transform:translateX(4px) rotate(.7deg)}
+    100%{transform:translateX(0) rotate(0deg)}
+  }
+  .tarot-btn{
+    margin-top:22px;background:transparent;border:1px solid var(--gold);color:var(--gold-bright);
+    font-family:'Inter',sans-serif;font-size:.82rem;font-weight:600;letter-spacing:.28em;text-transform:uppercase;
+    padding:13px 30px 13px 34px;border-radius:999px;cursor:pointer;transition:background .2s,color .2s,box-shadow .2s;
+  }
+  .tarot-btn:hover{background:rgba(201,162,39,.14);box-shadow:0 0 18px rgba(201,162,39,.25)}
+  .tarot-btn:focus-visible{outline:none;box-shadow:0 0 0 2px var(--gold)}
+  .tarot-btn:disabled{opacity:.45;cursor:wait}
+  .tarot-result{width:100%;max-width:560px;margin-top:26px;text-align:center}
+  .tarot-name{font-family:'Cormorant Garamond',Georgia,serif;font-size:2.1rem;font-weight:600;color:#f4ecd7;line-height:1.1}
+  .tarot-meta{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:7px}
+  .tarot-arcana{font-size:.74rem;letter-spacing:.3em;text-transform:uppercase;color:var(--muted)}
+  .tarot-block{border-top:1px solid var(--line-soft);margin-top:20px;padding-top:16px;text-align:left}
+  .tarot-label{
+    font-size:.7rem;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);
+    font-weight:600;margin-bottom:8px;text-align:center;
+  }
+  .tarot-block p{color:var(--ink);font-size:1rem;line-height:1.65}
+  .tarot-reflection{
+    border:1px solid var(--line);border-radius:12px;background:rgba(201,162,39,.05);
+    margin-top:18px;padding:18px 18px 16px;
+  }
+  .tarot-reflection p{
+    font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;
+    font-size:1.3rem;line-height:1.5;color:var(--gold-bright);
+  }
+  .tarot-audio{border-top:1px solid var(--line-soft);margin-top:20px;padding-top:16px}
+  .tarot-dl{margin-top:9px;font-size:.85rem}
+  .tarot-dl a{color:var(--gold-bright);text-decoration:none;border-bottom:1px dotted var(--line)}
+  .tarot-dl a:hover{color:#f4ecd7}
+  .tarot-again{margin-top:24px}
+
   /* ---------- Footer ---------- */
   footer{
     border-top:1px solid var(--line-soft);margin-top:56px;
@@ -268,6 +322,41 @@
     </div>
   </article>
 
+  <!-- ================= THE TAROT ================= -->
+  <div class="section-head"><h2>The Tarot</h2></div>
+  <p class="section-sub">A one-card pull from the Rider&ndash;Waite&ndash;Smith deck of 1909. Still your mind, draw once, read what the card says &mdash; then sit with the reflection.</p>
+
+  <article class="card">
+    <div class="card-body tarot-body">
+      <h3>One Card, Drawn in the Dark</h3>
+      <p class="desc">Seventy-eight cards, one question. The draw is uniform across the whole deck, and the card falls upright or reversed by a true coin flip &mdash; even odds, as it should be. Each reading is also spoken aloud; the voice begins when the card turns.</p>
+      <div class="tarot-stage">
+        <div class="tarot-frame" id="tarotFrame">
+          <img class="tarot-face back" id="tarotFace" src="gd-art/sigil.webp" alt="The back of the card: the library sigil">
+        </div>
+        <button class="tarot-btn" id="tarotDrawBtn" type="button">Draw a Card</button>
+        <div class="tarot-result" id="tarotResult" hidden>
+          <div class="tarot-name" id="tarotName"></div>
+          <div class="tarot-meta"><span class="tarot-arcana" id="tarotArcana"></span><span class="pending-tag" id="tarotOrient" hidden>Reversed</span></div>
+          <div class="tarot-block">
+            <div class="tarot-label">What the Card Says</div>
+            <p id="tarotSays"></p>
+          </div>
+          <div class="tarot-reflection">
+            <div class="tarot-label">Crystal Clear Reflection</div>
+            <p id="tarotReflection"></p>
+          </div>
+          <div class="tarot-audio">
+            <div class="tarot-label">Hear the Reading</div>
+            <audio id="tarotAudio" controls preload="none"></audio>
+            <p class="tarot-dl"><a id="tarotDownload" href="#" download>Download this reading (MP3)</a></p>
+          </div>
+          <button class="tarot-btn tarot-again" id="tarotAgainBtn" type="button">Draw Again</button>
+        </div>
+      </div>
+    </div>
+  </article>
+
   <!-- ================= THE CHAPTERS ================= -->
   <div class="section-head"><h2>The Chapters</h2></div>
   <p class="section-sub">The order&rsquo;s teaching, read from its own papers — the hall before the work.</p>
@@ -327,6 +416,84 @@
   <p class="closing">Built from the order&rsquo;s original papers. For private practice.</p>
   <p class="small">A private page, kept off the map &middot; <a href="https://mylaunchpointmedia.com">mylaunchpointmedia.com</a></p>
 </footer>
+
+<script src="tarot-data.js"></script>
+<script>
+  // ---- The Tarot: a one-card pull ----
+  // Draw: uniform across all 78 cards (Math.random() over the whole deck).
+  // Orientation: a true 50/50 coin flip — reversed when Math.random() < 0.5.
+  // Spoken reading: derived from the card's image name, by convention:
+  //   gd-tarot/<base>.jpg -> gd-tarot-audio/tarot-<base>-upright.mp3 / -reversed.mp3
+  (function(){
+    var frame    = document.getElementById('tarotFrame');
+    var face     = document.getElementById('tarotFace');
+    var result   = document.getElementById('tarotResult');
+    var nameEl   = document.getElementById('tarotName');
+    var arcanaEl = document.getElementById('tarotArcana');
+    var orientEl = document.getElementById('tarotOrient');
+    var saysEl   = document.getElementById('tarotSays');
+    var reflEl   = document.getElementById('tarotReflection');
+    var audioEl  = document.getElementById('tarotAudio');
+    var dlEl     = document.getElementById('tarotDownload');
+    var drawBtn  = document.getElementById('tarotDrawBtn');
+    var againBtn = document.getElementById('tarotAgainBtn');
+    var drawing  = false;
+
+    function readingSrc(card, reversed){
+      var base = card.img.replace(/\.jpg$/, '');
+      return 'gd-tarot-audio/tarot-' + base + (reversed ? '-reversed' : '-upright') + '.mp3';
+    }
+
+    function reset(){
+      audioEl.pause();
+      audioEl.removeAttribute('src');
+      audioEl.load();
+      result.hidden = true;
+      face.classList.add('back');
+      face.classList.remove('reversed');
+      face.src = 'gd-art/sigil.webp';
+      face.alt = 'The back of the card: the library sigil';
+    }
+
+    function draw(){
+      if (drawing || typeof TAROT === 'undefined') return;
+      drawing = true;
+      drawBtn.disabled = true;
+      reset();
+      frame.classList.add('shuffling');
+      setTimeout(function(){
+        frame.classList.remove('shuffling');
+        var card = TAROT[Math.floor(Math.random() * TAROT.length)];
+        var reversed = Math.random() < 0.5; // true coin flip: even odds
+        frame.style.transform = 'rotateY(90deg)';
+        setTimeout(function(){
+          face.src = 'gd-tarot/' + card.img;
+          face.alt = card.name + (reversed ? ', reversed' : '');
+          face.classList.remove('back');
+          face.classList.toggle('reversed', reversed);
+          nameEl.textContent = card.name;
+          arcanaEl.textContent = (card.arcana === 'Major') ? 'Major Arcana' : 'Minor Arcana · ' + card.arcana;
+          orientEl.hidden = !reversed;
+          saysEl.textContent = reversed ? card.reversed : card.upright;
+          reflEl.textContent = card.reflection;
+          var src = readingSrc(card, reversed);
+          audioEl.src = src;
+          dlEl.href = src;
+          dlEl.setAttribute('download', src.split('/').pop());
+          result.hidden = false;
+          frame.style.transform = 'rotateY(0deg)';
+          var p = audioEl.play();
+          if (p && typeof p.catch === 'function') { p.catch(function(){}); }
+          drawBtn.disabled = false;
+          drawing = false;
+        }, 300);
+      }, 620);
+    }
+
+    drawBtn.addEventListener('click', draw);
+    againBtn.addEventListener('click', draw);
+  })();
+</script>
 
 <script>
   // One voice at a time: pause any other track when a new one starts.
