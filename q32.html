@@ -450,6 +450,14 @@
     .plan-body .btn:hover, .plan-body .btn:focus-visible { background: var(--amber); }
     .floorplan-card[hidden] { display: none; }
     .plan-disclaimer { margin: 24px 0 0; color: var(--muted); font-size: .76rem; }
+    .flats-structure { margin-top: 26px; border: 1px solid var(--line); background: var(--surface); padding: 26px; }
+    .flats-structure h3 { margin: 0 0 16px; font: 650 1.3rem/1.1 var(--display); letter-spacing: -.03em; }
+    .flats-levels { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--line); padding-top: 16px; }
+    .flats-level { padding-right: 14px; }
+    .flats-level + .flats-level { padding-left: 14px; border-left: 1px solid var(--line); }
+    .flats-level strong { display: block; color: var(--amber); font-size: .7rem; text-transform: uppercase; letter-spacing: .12em; margin-bottom: 5px; }
+    .flats-level span { color: var(--muted); font-size: .92rem; font-weight: 600; }
+    @media (max-width: 620px) { .flats-levels { grid-template-columns: 1fr; gap: 14px; } .flats-level + .flats-level { padding-left: 0; border-left: 0; } }
 
     .plan-viewer { border-bottom: 1px solid var(--line); background: var(--surface-2); }
     .plan-view-toggle { display: flex; gap: 6px; padding: 14px 16px 0; }
@@ -557,7 +565,7 @@
       <div class="architecture" aria-hidden="true"><div class="tower a"></div><div class="tower b"></div><div class="tower c"></div></div>
       <div class="shell hero-content">
         <div class="eyebrow">Modern apartments on the Monon Trail · Indianapolis</div>
-        <h1 id="hero-title">QUE <span>32</span></h1>
+        <h1 id="hero-title">QUEUE <span>32</span></h1>
         <p class="hero-sub">Modern studio, one- and two-bedroom apartment rentals with high-end finishes—steps from the Monon Trail.</p>
         <div class="actions">
           <a class="btn btn-primary" href="#contact">Schedule a Tour <span aria-hidden="true">→</span></a>
@@ -625,10 +633,10 @@
         <div class="floorplans-head reveal">
           <div>
             <div class="section-label">Floorplans</div>
-            <h2 class="section-title">Plans for every pace.</h2>
+            <h2 class="section-title">The Flats &amp; the Townhomes.</h2>
             <div class="results-count" id="results-count">2 floor plans</div>
           </div>
-          <p class="section-copy">Drawn from the architect&rsquo;s own sheets &mdash; the Flats, rendered level by level, garage to roof.</p>
+          <p class="section-copy">Queue 32 is two kinds of home. The Flats stack ten residences across three levels over the garages; the Townhomes are the project&rsquo;s signature front-door residences. Every home opens onto an oversized covered balcony on the Monon Trail. Doors open Spring 2027.</p>
         </div>
         <div class="floorplan-grid" id="floorplan-grid">
           <article class="floorplan-card reveal delay-1" data-beds="2" data-baths="2">
@@ -683,7 +691,15 @@
             </div>
           </article>
         </div>
-        <p class="plan-disclaimer">Rendered from the preliminary architectural plans (Architects Forum, 2022) for The Queue / Monon 32. Square footages and layouts are taken from the architect&rsquo;s sheets; furniture and finishes in the renders are illustrative. Rents and availability to be announced.</p>
+        <div class="flats-structure reveal">
+          <h3>How the Flats stack</h3>
+          <div class="flats-levels">
+            <div class="flats-level"><strong>Third level</strong><span>Four flats</span></div>
+            <div class="flats-level"><strong>Second level</strong><span>Four flats</span></div>
+            <div class="flats-level"><strong>Garage level</strong><span>Two flats &mdash; one on each side &mdash; with garages at both ends of the building</span></div>
+          </div>
+        </div>
+        <p class="plan-disclaimer">Rendered from the preliminary architectural plans (Architects Forum, 2022) for The Queue / Monon 32. Square footages and layouts are taken from the architect&rsquo;s sheets, and square footage at Queue 32 is quoted as living space including the balconies; furniture and finishes in the renders are illustrative. Rents and availability to be announced.</p>
       </div>
     </section>
 
@@ -694,7 +710,7 @@
             <div class="section-label">Martindale-Brightwood</div>
             <h2 class="section-title">Connected to the city.</h2>
           </div>
-          <p class="section-copy">Step from Queue 32 onto the Monon Trail and move easily between home and some of Indianapolis’s most distinctive destinations.</p>
+          <p class="section-copy">Queue 32 sits right on the Monon Trail &mdash; step out the door and onto it. Life here is built around the outdoors, from the covered balconies above to the trail below: ride, run, or stroll between home and some of Indianapolis’s most distinctive destinations.</p>
         </div>
         <div class="connections reveal delay-1">
           <div class="trail-diagram" role="img" aria-label="Conceptual connectivity diagram showing Queue 32 along the Monon Trail near Mass Ave, Bottleworks District, and Fountain Square">
@@ -704,7 +720,7 @@
             <div class="district-point fountain">Fountain Square</div>
           </div>
           <div class="district-list" aria-label="Nearby destinations">
-            <div class="district"><strong>Monon Trail</strong><span>Steps from home</span></div>
+            <div class="district"><strong>Monon Trail</strong><span>Right outside your door &mdash; outdoor living, every day</span></div>
             <div class="district"><strong>Mass Ave</strong><span>Culture, dining &amp; nightlife</span></div>
             <div class="district"><strong>Bottleworks</strong><span>Food, film &amp; gathering</span></div>
             <div class="district"><strong>Fountain Square</strong><span>Local flavor &amp; live music</span></div>
@@ -716,16 +732,16 @@
     <section class="amenities section-pad" id="amenities">
       <div class="shell">
         <div class="amenities-head reveal">
-          <div><div class="section-label">Apartment living, refined</div><h2 class="section-title">The details make the difference.</h2></div>
-          <p class="section-copy">Queue 32 pairs flexible apartment choices with a polished, modern point of view and direct access to the Monon Trail.</p>
+          <div><div class="section-label">Residence by residence</div><h2 class="section-title">The details make the difference.</h2></div>
+          <p class="section-copy">No two homes at Queue 32 are quite alike. The details live in the differences &mdash; between the Flats and the Townhomes, from one level to the next, and from one end of the building to the other.</p>
         </div>
         <div class="amenity-grid reveal delay-1">
-          <div class="amenity"><div class="amenity-icon"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M7 8h34v32H7zM7 25h34M24 8v17M30 31h6"/></svg></div><div><strong>Studio layouts</strong><span>Smartly planned for modern routines</span></div></div>
-          <div class="amenity"><div class="amenity-icon"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M7 8h34v32H7zM25 8v32M7 26h18M31 31h5"/></svg></div><div><strong>One-bedroom layouts</strong><span>Separation for living and recharging</span></div></div>
-          <div class="amenity"><div class="amenity-icon"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M7 8h34v32H7zM24 8v32M7 25h34M12 31h7M29 31h7"/></svg></div><div><strong>Two-bedroom layouts</strong><span>More room to work, host, or share</span></div></div>
-          <div class="amenity"><div class="amenity-icon"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 5l3 10 10 3-10 3-3 10-3-10-10-3 10-3 3-10ZM37 30l2 6 6 2-6 2-2 6-2-6-6-2 6-2 2-6Z"/></svg></div><div><strong>High-end finishes</strong><span>Thoughtful materials and modern details</span></div></div>
-          <div class="amenity"><div class="amenity-icon"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 40c8-17 24-15 32-32M9 9c9 3 16 12 21 27M7 17l5-8 8 4M29 38l8 2 3-8"/></svg></div><div><strong>Monon Trail access</strong><span>Trailside living at the center of the experience</span></div></div>
-          <div class="amenity"><div class="amenity-icon"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M10 7v6M38 7v6M7 17h34M9 10h30v31H9zM16 25h6v6h-6zM27 25h6v6h-6z"/></svg></div><div><strong>Personal tours</strong><span>Connect with Chris White to schedule</span></div></div>
+          <div class="amenity"><div class="amenity-icon"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M7 8h34v32H7zM7 25h34M24 8v17M30 31h6"/></svg></div><div><strong>The Flats, in three levels</strong><span>Ten homes stacked over the garages &mdash; two on the garage level, four on the second, four on the third, with garages at both ends of the building</span></div></div>
+          <div class="amenity"><div class="amenity-icon"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M7 8h34v32H7zM25 8v32M7 26h18M31 31h5"/></svg></div><div><strong>End flats &amp; interior flats</strong><span>End units pick up side windows; interior units are layouts of their own, and plans flip left to right &mdash; every stack is a little different</span></div></div>
+          <div class="amenity"><div class="amenity-icon"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M7 8h34v32H7zM24 8v32M7 25h34M12 31h7M29 31h7"/></svg></div><div><strong>Layouts that actually vary</strong><span>Kitchens run across the home or tunnel through it; bedrooms sit together or at opposite ends. Choosing a flat means choosing how you live</span></div></div>
+          <div class="amenity"><div class="amenity-icon"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 5l3 10 10 3-10 3-3 10-3-10-10-3 10-3 3-10ZM37 30l2 6 6 2-6 2-2 6-2-6-6-2 6-2 2-6Z"/></svg></div><div><strong>The Townhomes</strong><span>Queue 32&rsquo;s signature front-door residences &mdash; the premium homes of the project</span></div></div>
+          <div class="amenity"><div class="amenity-icon"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 40c8-17 24-15 32-32M9 9c9 3 16 12 21 27M7 17l5-8 8 4M29 38l8 2 3-8"/></svg></div><div><strong>Covered balconies</strong><span>Oversized covered balconies, sheltered from the weather by the roof above &mdash; outdoor living on the Monon Trail. Nobody else in Indianapolis offers a balcony this size</span></div></div>
+          <div class="amenity"><div class="amenity-icon"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M10 7v6M38 7v6M7 17h34M9 10h30v31H9zM16 25h6v6h-6zM27 25h6v6h-6z"/></svg></div><div><strong>Square footage, counted honestly</strong><span>Square footage at Queue 32 is quoted as living space including the balconies &mdash; the outdoor room is part of the home</span></div></div>
         </div>
       </div>
     </section>
