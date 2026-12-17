@@ -153,6 +153,13 @@
     font-weight:600;margin-bottom:8px;text-align:center;
   }
   .tarot-block p{color:var(--ink);font-size:1rem;line-height:1.65}
+  .tarot-block p.tarot-waite{
+    font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;
+    font-size:1.18rem;line-height:1.55;color:var(--gold-bright);margin:0 0 14px;
+  }
+  .tarot-block p.tarot-waite b{font-style:normal;font-weight:600}
+  #tarotSays p{margin:0 0 12px}
+  #tarotSays p:last-child{margin-bottom:0}
   .tarot-reflection{
     border:1px solid var(--line);border-radius:12px;background:rgba(201,162,39,.05);
     margin-top:18px;padding:18px 18px 16px;
@@ -160,7 +167,9 @@
   .tarot-reflection p{
     font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;
     font-size:1.3rem;line-height:1.5;color:var(--gold-bright);
+    margin:0 0 10px;
   }
+  .tarot-reflection p:last-child{margin-bottom:0}
   .tarot-audio{border-top:1px solid var(--line-soft);margin-top:20px;padding-top:16px}
   .tarot-dl{margin-top:9px;font-size:.85rem}
   .tarot-dl a{color:var(--gold-bright);text-decoration:none;border-bottom:1px dotted var(--line)}
@@ -329,7 +338,7 @@
   <article class="card">
     <div class="card-body tarot-body">
       <h3>One Card, Drawn in the Dark</h3>
-      <p class="desc">Seventy-eight cards, one question. The draw is uniform across the whole deck, and the card falls upright or reversed by a true coin flip &mdash; even odds, as it should be. Each reading is also spoken aloud; the voice begins when the card turns.</p>
+      <p class="desc">Seventy-eight cards, one question. The draw is uniform across the whole deck, and the card falls upright or reversed by a true coin flip &mdash; even odds, as it should be. Every pull opens with Waite&rsquo;s own meaning, then gives the full reading, ending on the questions it leaves with you. Each reading is also spoken aloud; the voice begins when the card turns.</p>
       <div class="tarot-stage">
         <div class="tarot-frame" id="tarotFrame">
           <img class="tarot-face back" id="tarotFace" src="gd-art/sigil.webp" alt="The back of the card: the library sigil">
@@ -340,11 +349,12 @@
           <div class="tarot-meta"><span class="tarot-arcana" id="tarotArcana"></span><span class="pending-tag" id="tarotOrient" hidden>Reversed</span></div>
           <div class="tarot-block">
             <div class="tarot-label">What the Card Says</div>
-            <p id="tarotSays"></p>
+            <p class="tarot-waite"><b>Waite&rsquo;s meaning:</b> <span id="tarotWaite"></span></p>
+            <div id="tarotSays"></div>
           </div>
           <div class="tarot-reflection">
             <div class="tarot-label">Crystal Clear Reflection</div>
-            <p id="tarotReflection"></p>
+            <div id="tarotReflection"></div>
           </div>
           <div class="tarot-audio">
             <div class="tarot-label">Hear the Reading</div>
@@ -431,6 +441,7 @@
     var nameEl   = document.getElementById('tarotName');
     var arcanaEl = document.getElementById('tarotArcana');
     var orientEl = document.getElementById('tarotOrient');
+    var waiteEl  = document.getElementById('tarotWaite');
     var saysEl   = document.getElementById('tarotSays');
     var reflEl   = document.getElementById('tarotReflection');
     var audioEl  = document.getElementById('tarotAudio');
@@ -474,8 +485,19 @@
           nameEl.textContent = card.name;
           arcanaEl.textContent = (card.arcana === 'Major') ? 'Major Arcana' : 'Minor Arcana · ' + card.arcana;
           orientEl.hidden = !reversed;
-          saysEl.textContent = reversed ? card.reversed : card.upright;
-          reflEl.textContent = card.reflection;
+          waiteEl.textContent = reversed ? card.waiteReversed : card.waiteUpright;
+          saysEl.innerHTML = '';
+          (reversed ? card.reversedText : card.uprightText).split('\n\n').forEach(function(t){
+            var p = document.createElement('p');
+            p.textContent = t;
+            saysEl.appendChild(p);
+          });
+          reflEl.innerHTML = '';
+          (reversed ? card.reflectionReversed : card.reflectionUpright).forEach(function(q){
+            var p = document.createElement('p');
+            p.textContent = q;
+            reflEl.appendChild(p);
+          });
           var src = readingSrc(card, reversed);
           audioEl.src = src;
           dlEl.href = src;
