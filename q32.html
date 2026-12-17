@@ -496,7 +496,6 @@
       .filter-field:nth-child(3) { border-top: 1px solid rgba(255,255,255,.14); }
       .search-button { min-height: 64px; border-top: 1px solid rgba(255,255,255,.14); }
       .floorplan-grid { grid-template-columns: 1fr 1fr; }
-      .floorplan-card:last-child { grid-column: 1 / -1; max-width: calc(50% - 11px); }
     }
     @media (max-width: 620px) {
       .nav-main { gap: 8px; }
@@ -597,7 +596,6 @@
               <option value="0">Studio</option>
               <option value="1">1 bedroom</option>
               <option value="2">2 bedrooms</option>
-              <option value="3">3 bedrooms</option>
             </select>
           </div>
           <div class="filter-field">
@@ -628,31 +626,11 @@
           <div>
             <div class="section-label">Floorplans</div>
             <h2 class="section-title">Plans for every pace.</h2>
-            <div class="results-count" id="results-count">3 floor plans</div>
+            <div class="results-count" id="results-count">2 floor plans</div>
           </div>
-          <p class="section-copy">Drawn from the architect&rsquo;s own sheets &mdash; the Tandem townhomes and the Flats, rendered level by level, garage to roof.</p>
+          <p class="section-copy">Drawn from the architect&rsquo;s own sheets &mdash; the Flats, rendered level by level, garage to roof.</p>
         </div>
         <div class="floorplan-grid" id="floorplan-grid">
-          <article class="floorplan-card reveal" data-beds="3" data-baths="2">
-            <div class="plan-viewer">
-              <div class="plan-view-stage">
-                <img class="active" src="images/q32/plan-tandem-unitA.jpg" alt="Tandem Unit A &mdash; rendered floor plan, both levels with tandem garage">
-              </div>
-              <p class="plan-expand-hint">Tap the plan to expand &amp; zoom</p>
-            </div>
-            <div class="plan-body">
-              <div class="plan-kicker">Townhome &middot; The Tandem</div>
-              <h3>Tandem Unit A</h3>
-              <div class="plan-specs">
-                <div class="plan-spec"><span>Beds</span><strong>3</strong></div>
-                <div class="plan-spec"><span>Baths</span><strong>2.5</strong></div>
-                <div class="plan-spec"><span>Size</span><strong>1,850 SF</strong></div>
-              </div>
-              <p class="plan-price">Two levels + tandem 2-car garage &middot; 473 SF balcony</p>
-              <a class="btn" href="mailto:cwhyt@cwhyt.com?subject=Queue%2032%20Tandem%20Unit%20A%20Availability">Check Availability <span aria-hidden="true">&rarr;</span></a>
-            </div>
-          </article>
-
           <article class="floorplan-card reveal delay-1" data-beds="2" data-baths="2">
             <div class="plan-viewer">
               <div class="plan-view-toggle" role="group" aria-label="Flats Units 1 and 2 level views">
