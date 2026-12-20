@@ -134,38 +134,6 @@
         url("images/queue-new/q-view-1.jpg") center / cover no-repeat,
         linear-gradient(140deg, #26362f 0%, #24251f 48%, #60431e 100%);
     }
-    .hero::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      z-index: -2;
-      opacity: .9;
-      background:
-        linear-gradient(115deg, transparent 0 57%, rgba(255,255,255,.065) 57.2% 57.55%, transparent 57.8%),
-        linear-gradient(90deg, transparent 0 67%, rgba(255,255,255,.12) 67.1% 67.35%, transparent 67.5%),
-        linear-gradient(0deg, transparent 0 24%, rgba(255,255,255,.075) 24.2% 24.5%, transparent 24.7%),
-        repeating-linear-gradient(90deg, transparent 0 7.6%, rgba(255,255,255,.035) 7.8% 8%);
-    }
-    .architecture {
-      position: absolute;
-      right: -2vw;
-      bottom: 0;
-      width: min(58vw, 810px);
-      height: 78%;
-      z-index: -1;
-      opacity: .95;
-    }
-    .tower { position: absolute; bottom: 0; background: linear-gradient(135deg, #3b3a31, #171915); box-shadow: -30px -10px 80px rgba(0,0,0,.24); }
-    .tower::before {
-      content: "";
-      position: absolute;
-      inset: 8% 8% 13%;
-      background: repeating-linear-gradient(90deg, rgba(236,176,96,.45) 0 8%, transparent 8% 18%), repeating-linear-gradient(0deg, transparent 0 16%, rgba(255,255,255,.05) 16.5% 17%);
-      opacity: .65;
-    }
-    .tower.a { width: 48%; height: 68%; right: 2%; clip-path: polygon(18% 0,100% 6%,100% 100%,0 100%,0 12%); }
-    .tower.b { width: 44%; height: 44%; left: 0; clip-path: polygon(0 12%,86% 0,100% 100%,0 100%); background: linear-gradient(135deg, #76512c, #29271f); }
-    .tower.c { width: 24%; height: 82%; right: 30%; background: linear-gradient(120deg, #2e342e, #181916); clip-path: polygon(12% 0,100% 4%,100% 100%,0 100%); }
     .hero-content { padding: clamp(82px, 10vw, 132px) 0 84px; position: relative; z-index: 2; max-width: 850px; }
     .eyebrow {
       display: inline-flex;
@@ -333,7 +301,6 @@
     @media (max-width: 900px) {
       .nav-links a:nth-child(2), .nav-links a:nth-child(3) { display:none; }
       .hero-content { padding-bottom:70px; }
-      .architecture { width:70vw; opacity:.66; }
       .queue-grid, .domino-grid, .contact-grid { grid-template-columns:1fr; }
       .queue-visual { min-height:450px; order:2; }
       .domino-building { min-height:440px; }
@@ -361,7 +328,6 @@
       .hero-sub { max-width:100%; }
       .actions { display:grid; grid-template-columns:1fr; max-width:300px; }
       .btn { padding-inline:12px; }
-      .architecture { width:92vw; height:60%; right:-25vw; opacity:.48; }
       .stats-inner { grid-template-columns:1fr; }
       .stat { display:flex; justify-content:space-between; align-items:baseline; padding:20px 16px; border-left:0; border-bottom:1px solid rgba(255,255,255,.24); }
       .stat:last-child { border-right:0; border-bottom:0; }
@@ -563,7 +529,6 @@
 
   <main id="top">
     <section class="hero" aria-labelledby="hero-title">
-      <div class="architecture" aria-hidden="true"><div class="tower a"></div><div class="tower b"></div><div class="tower c"></div></div>
       <div class="shell hero-content">
         <div class="eyebrow">Modern apartments on the Monon Trail · Indianapolis</div>
         <h1 id="hero-title">QUEUE <span>32</span></h1>
@@ -581,6 +546,16 @@
         <div class="stat"><strong>1 bedroom</strong><span>Space to settle in</span></div>
         <div class="stat"><strong>2 bedroom</strong><span>Room to share</span></div>
       </div>
+    </section>
+
+    <section class="shell" aria-label="The Queue renderings" style="padding:28px 0 8px">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+        <img src="images/queue-new/q-view-3.jpg" alt="The Queue — front elevation of the Flats" style="width:100%;height:auto;display:block;border-radius:6px">
+        <img src="images/queue-new/q-view-5.jpg" alt="The Queue — aerial view of the Flats" style="width:100%;height:auto;display:block;border-radius:6px">
+        <img src="images/queue-new/q-view-2.jpg" alt="The Queue — end elevation of the Flats" style="width:100%;height:auto;display:block;border-radius:6px">
+        <img src="images/queue-new/q-view-4.jpg" alt="The Queue — Townhomes with wood siding and covered balconies" style="width:100%;height:auto;display:block;border-radius:6px">
+      </div>
+      <p style="font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;color:#5b6672;margin-top:8px">The Queue — from every side</p>
     </section>
 
     <section class="availability" id="find-home">
