@@ -492,7 +492,13 @@
       .footer-credit { white-space: normal; }
     }
 
-  </style>
+  
+    .zoomable { cursor: zoom-in; }
+    .lightbox { position: fixed; inset: 0; z-index: 999; background: rgba(8,8,6,.94); display: none; align-items: center; justify-content: center; padding: 18px; }
+    .lightbox.open { display: flex; }
+    .lightbox img { max-width: 100%; max-height: 100%; width: auto; height: auto; border-radius: 6px; box-shadow: 0 20px 60px rgba(0,0,0,.5); }
+    .lightbox .lb-close { position: absolute; top: 14px; right: 18px; background: rgba(255,255,255,.12); color: #fff; border: 1px solid rgba(255,255,255,.35); width: 44px; height: 44px; border-radius: 50%; font-size: 22px; line-height: 1; cursor: pointer; }
+</style>
 </head>
 <body>
   <nav class="nav" aria-label="Primary navigation">
@@ -550,10 +556,10 @@
 
     <section class="shell" aria-label="The Queue renderings" style="padding:28px 0 8px">
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
-        <img src="images/queue-new/q-view-3.jpg" alt="The Queue — front elevation of the Flats" style="width:100%;height:auto;display:block;border-radius:6px">
-        <img src="images/queue-new/q-view-5.jpg" alt="The Queue — aerial view of the Flats" style="width:100%;height:auto;display:block;border-radius:6px">
-        <img src="images/queue-new/q-view-6.jpg" alt="The Queue — end elevation of the Flats from the Monon Trail" style="width:100%;height:auto;display:block;border-radius:6px">
-        <img src="images/queue-new/q-view-7.jpg" alt="The Queue — Townhomes with wood siding and covered balconies along the Monon Trail" style="width:100%;height:auto;display:block;border-radius:6px">
+        <img class="zoomable" src="images/queue-new/q-view-3.jpg" alt="The Queue — front elevation of the Flats" style="width:100%;height:auto;display:block;border-radius:6px">
+        <img class="zoomable" src="images/queue-new/q-view-5.jpg" alt="The Queue — aerial view of the Flats" style="width:100%;height:auto;display:block;border-radius:6px">
+        <img class="zoomable" src="images/queue-new/q-view-6.jpg" alt="The Queue — end elevation of the Flats from the Monon Trail" style="width:100%;height:auto;display:block;border-radius:6px">
+        <img class="zoomable" src="images/queue-new/q-view-7.jpg" alt="The Queue — Townhomes with wood siding and covered balconies along the Monon Trail" style="width:100%;height:auto;display:block;border-radius:6px">
       </div>
       <p style="font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;color:#5b6672;margin-top:8px">The Queue — from every side</p>
     </section>
@@ -897,6 +903,23 @@
       function endPointer(e) { delete pointers[e.pointerId]; if (Object.keys(pointers).length === 0) dragging = false; }
       stage.addEventListener('pointerup', endPointer);
       stage.addEventListener('pointercancel', endPointer);
+    })();
+  </script>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image viewer">
+    <button class="lb-close" id="lbClose" aria-label="Close">&times;</button>
+    <img id="lbImg" src="" alt="">
+  </div>
+  <script>
+    (function(){
+      var lb=document.getElementById('lightbox'), im=document.getElementById('lbImg');
+      document.querySelectorAll('.zoomable').forEach(function(el){
+        el.addEventListener('click',function(){ im.src=el.src; im.alt=el.alt; lb.classList.add('open'); document.body.style.overflow='hidden'; });
+      });
+      function close(){ lb.classList.remove('open'); im.src=''; document.body.style.overflow=''; }
+      lb.addEventListener('click',close);
+      document.getElementById('lbClose').addEventListener('click',close);
+      document.addEventListener('keydown',function(e){ if(e.key==='Escape') close(); });
     })();
   </script>
 </body>
