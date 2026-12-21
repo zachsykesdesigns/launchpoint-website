@@ -496,6 +496,12 @@
 
   
     .zoomable { cursor: zoom-in; }
+    .tour-modal { position: fixed; inset: 0; z-index: 1000; background: rgba(8,8,6,.96); display: none; flex-direction: column; padding: 14px; }
+    .tour-modal.open { display: flex; }
+    .tour-modal-bar { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 2px 2px 12px; color: #f8f4eb; }
+    .tour-modal-bar strong { font-family: var(--display); letter-spacing: .06em; font-size: .95rem; }
+    .tour-modal-close { background: rgba(255,255,255,.12); color: #fff; border: 1px solid rgba(255,255,255,.35); width: 44px; height: 44px; border-radius: 50%; font-size: 22px; line-height: 1; cursor: pointer; flex: 0 0 auto; }
+    .tour-modal iframe { flex: 1; width: 100%; border: 0; border-radius: 10px; background: #0b0e13; }
     #lightbox { position: fixed; inset: 0; z-index: 999; background: rgba(8,8,6,.94); display: none; align-items: center; justify-content: center; padding: 18px; }
     #lightbox.open { display: flex; }
     #lightbox img { max-width: 100%; max-height: 100%; width: auto; height: auto; border-radius: 6px; box-shadow: 0 20px 60px rgba(0,0,0,.5); }
@@ -603,7 +609,7 @@
               </div>
               <p class="plan-price">Two balconies &middot; garage level with entries, storage + 2 garages</p>
               <a class="btn" href="mailto:cwhyt@cwhyt.com?subject=Queue%2032%20Flats%20Units%201%20and%202%20Availability">Check Availability <span aria-hidden="true">&rarr;</span></a>
-              <a class="btn" href="#gallery">Take the 3D Walkthrough <span aria-hidden="true">&rarr;</span></a>
+              <a class="btn" href="https://mylaunchpointmedia.com/m30-tour-v2/" data-tour-open>Take the 3D Walkthrough <span aria-hidden="true">&rarr;</span></a>
             </div>
           </article>
 
@@ -629,7 +635,7 @@
               </div>
               <p class="plan-price">Roof flex space 222 SF + rooftop deck &middot; two balconies</p>
               <a class="btn" href="mailto:cwhyt@cwhyt.com?subject=Queue%2032%20Flats%20Units%203%20and%204%20Availability">Check Availability <span aria-hidden="true">&rarr;</span></a>
-              <a class="btn" href="#gallery">Take the 3D Walkthrough <span aria-hidden="true">&rarr;</span></a>
+              <a class="btn" href="https://mylaunchpointmedia.com/m30-tour-v2/" data-tour-open>Take the 3D Walkthrough <span aria-hidden="true">&rarr;</span></a>
             </div>
           </article>
         </div>
@@ -870,6 +876,13 @@
     })();
   </script>
 
+  <div class="tour-modal" id="tour-modal" role="dialog" aria-modal="true" aria-label="Queue 32 3D walkthrough">
+    <div class="tour-modal-bar">
+      <strong>QUEUE 32 — 3D WALKTHROUGH</strong>
+      <button class="tour-modal-close" id="tour-close" type="button" aria-label="Close walkthrough">&times;</button>
+    </div>
+    <iframe id="tour-frame" title="Queue 32 Flats — 3D Walkthrough" allowfullscreen></iframe>
+  </div>
   <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image viewer">
     <button class="lb-close" id="lbClose" aria-label="Close">&times;</button>
     <img id="lbImg" src="" alt="">
@@ -884,6 +897,29 @@
       lb.addEventListener('click',close);
       document.getElementById('lbClose').addEventListener('click',close);
       document.addEventListener('keydown',function(e){ if(e.key==='Escape') close(); });
+    })();
+  </script>
+  <script>
+    (function () {
+      var modal = document.getElementById('tour-modal');
+      var frame = document.getElementById('tour-frame');
+      var TOUR_URL = 'https://mylaunchpointmedia.com/m30-tour-v2/';
+      function openTour(e) {
+        if (e) e.preventDefault();
+        if (!frame.getAttribute('src')) frame.setAttribute('src', TOUR_URL);
+        modal.classList.add('open');
+        document.body.style.overflow = 'hidden';
+      }
+      function closeTour() {
+        modal.classList.remove('open');
+        document.body.style.overflow = '';
+      }
+      document.querySelectorAll('[data-tour-open]').forEach(function (el) {
+        el.addEventListener('click', openTour);
+      });
+      document.getElementById('tour-close').addEventListener('click', closeTour);
+      modal.addEventListener('click', function (e) { if (e.target === modal) closeTour(); });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && modal.classList.contains('open')) closeTour(); });
     })();
   </script>
 </body>
