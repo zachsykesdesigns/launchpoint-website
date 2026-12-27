@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>AirFeet Slide — 3D</title>
+<style>
+  html,body{margin:0;height:100%;background:#f4f4f6;font-family:-apple-system,'Segoe UI',Roboto,sans-serif;overflow:hidden}
+  #app{position:fixed;inset:0}
+  canvas{display:block;touch-action:none}
+  #hud{position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:space-between;align-items:center;padding:12px 16px;background:linear-gradient(transparent,rgba(255,255,255,.9))}
+  #hud span{font-size:13px;color:#555}
+  #spin{background:#062A4E;color:#fff;border:0;border-radius:8px;padding:9px 16px;font-size:14px;cursor:pointer}
+  #title{position:fixed;top:0;left:0;right:0;text-align:center;padding:14px;font-weight:700;color:#062A4E;letter-spacing:.04em}
+  #msg{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;color:#777;font-size:15px;pointer-events:none}
+</style>
+</head>
+<body>
+<div id="title">AIRFEET RECOVERY — INDIANA SLIDE · 3D</div>
+<div id="app"></div>
+<div id="msg">Loading the 3D slide…</div>
+<div id="hud"><span>Drag to spin · pinch or scroll to zoom</span><button id="spin">Pause spin</button></div>
+<script type="importmap">
+{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}
+</script>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+const app = document.getElementById('app');
+const msg = document.getElementById('msg');
+const renderer = new THREE.WebGLRenderer({ antialias:true, alpha:true });
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+app.appendChild(renderer.domElement);
+const scene = new THREE.Scene();
+const pmrem = new THREE.PMREMGenerator(renderer);
+scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+const camera = new THREE.PerspectiveCamera(40, 1, 0.1, 100);
+camera.position.set(3.2, 2.0, 3.4);
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.enableDamping = true;
+controls.autoRotate = true;
+controls.autoRotateSpeed = 2.2;
+controls.minDistance = 2.2;
+controls.maxDistance = 9;
+const key = new THREE.DirectionalLight(0xffffff, 1.6);
+key.position.set(3, 5, 2);
+scene.add(key);
+scene.add(new THREE.HemisphereLight(0xffffff, 0x444455, 0.5));
+function resize(){
+  const w = innerWidth, h = innerHeight;
+  renderer.setSize(w, h);
+  camera.aspect = w / h;
+  camera.updateProjectionMatrix();
+}
+addEventListener('resize', resize);
+resize();
+new GLTFLoader().load(
+  'https://cdn.shopify.com/s/files/1/0725/7866/2582/files/airfeet-slide.glb?v=1798338427',
+  (gltf) => {
+    const model = gltf.scene;
+    const box = new THREE.Box3().setFromObject(model);
+    model.position.sub(box.getCenter(new THREE.Vector3()));
+    scene.add(model);
+    msg.style.display = 'none';
+  },
+  undefined,
+  () => { msg.textContent = 'Could not load the model — check your connection and reload.'; }
+);
+const btn = document.getElementById('spin');
+btn.addEventListener('click', () => {
+  controls.autoRotate = !controls.autoRotate;
+  btn.textContent = controls.autoRotate ? 'Pause spin' : 'Resume spin';
+});
+let idle = null;
+renderer.domElement.addEventListener('pointerdown', () => { controls.autoRotate = false; clearTimeout(idle); });
+renderer.domElement.addEventListener('pointerup', () => {
+  clearTimeout(idle);
+  idle = setTimeout(() => { if (btn.textContent === 'Pause spin') controls.autoRotate = true; }, 2500);
+});
+renderer.setAnimationLoop(() => { controls.update(); renderer.render(scene, camera); });
+</script>
+</body>
+</html>
